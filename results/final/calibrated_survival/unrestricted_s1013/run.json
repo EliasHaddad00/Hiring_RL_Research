@@ -1,0 +1,48 @@
+{
+ "actor": "unrestricted",
+ "seed": 1013,
+ "scenario": "calibrated",
+ "h0": 0.02,
+ "accept_decay": 0.003,
+ "obs_belief": "survival",
+ "total_timesteps": 10002432,
+ "wall_seconds": 5033.067128800001,
+ "steps_per_second": 1987.3432529370634,
+ "config": {
+  "scenario": "calibrated",
+  "scenario_overrides": {
+   "obs_belief": "survival"
+  },
+  "total_timesteps": 10000000,
+  "n_envs": 8,
+  "hidden": 256,
+  "ppo": {
+   "n_steps": 512,
+   "batch_size": 256,
+   "n_epochs": 10,
+   "learning_rate": 0.00022792669686333704,
+   "lr_schedule": "linear",
+   "gamma": 1.0,
+   "gae_lambda": 0.9257495512860754,
+   "ent_coef": 0.006985843637152476,
+   "clip_range": 0.1,
+   "vf_coef": 0.5,
+   "max_grad_norm": 0.5
+  },
+  "eval": {
+   "episodes": 300,
+   "freq_steps": 150000
+  }
+ },
+ "commit": "ed81802",
+ "eval_episode_seeds": [
+  1090000,
+  1090299
+ ],
+ "eval_deterministic": true,
+ "eval_episode_order": "fixed",
+ "checkpoint_80_step": 8000000,
+ "torch_threads": 1,
+ "eval_seconds": 434.6185119998845,
+ "last_eval_mean": 2.2230390533333333
+}

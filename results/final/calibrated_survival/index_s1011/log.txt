@@ -1,0 +1,1 @@
+index seed 1011: 3002368 steps in 2826 s, last evaluation 2.2018

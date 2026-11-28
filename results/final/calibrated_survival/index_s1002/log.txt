@@ -1,0 +1,1 @@
+index seed 1002: 3002368 steps in 2877 s, last evaluation 2.2533
