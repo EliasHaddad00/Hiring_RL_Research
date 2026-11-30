@@ -5,12 +5,14 @@ hiring problem (fill 3 roles in 60 days while stronger candidates are poached fa
 MaskablePPO and compared against tuned rules, an exact optimum on a small instance, and an upper bound.
 
 Status: gates G1 (simulator trusted) and G2 (yardsticks built, first agents trained) passed; see
-`results/g1/G1_STATUS.md` and `results/g2/G2_STATUS.md`. Everything so far uses tuning seeds and
-development or tuning episodes: there are no reported results yet.
+`results/g1/G1_STATUS.md` and `results/g2/G2_STATUS.md`. Gate G3 passed (configurations frozen,
+pre-registration tagged, all 360 main final runs trained). No run has been scored on the evaluation
+episodes: there are no reported results yet.
 
-## Where the project stands (Nov 21, 2026)
+## Where the project stands (Nov 29, 2026)
 
-Working towards gate G3 (Dec 2): configurations frozen, pre-registration tagged, final seeds launched.
+Working towards gate G4 (Dec 9): every run evaluated, every decision rule applied, figures regenerate with one command.
+The ablation runs are training; scoring on the evaluation episodes waits for them and for the owner's word.
 Read `CLAUDE.md` first (binding rules), then `PREREGISTRATION.md` and `results/g2/README.md` (index of every result file).
 
 | Step | State | Where |
@@ -22,6 +24,11 @@ Read `CLAUDE.md` first (binding rules), then `PREREGISTRATION.md` and `results/g
 | Final run list | Written: 360 runs, about 870 run-hours | `PREREGISTRATION.md`, "Final run list"; `experiments/configs/final_runs.yaml` |
 | `PREREGISTRATION.md` tagged | Done Nov 21, tag `preregistration` | |
 | Final seeds launched | Launched Nov 21 with the owner's word; log in `results/final/launch_log.txt`. A stopped launch is continued with the same command | `python experiments/scripts/final_runs.py --launch --allow-final-seeds` |
+| Main final runs (360) | All finished Nov 28, 15 seeds in every block (the Dec 4 cutoff never applied). All pass the integrity check (files complete, model zips intact, checksums match) | `results/final/<setting>_<estimate>/` |
+| Power outage, Nov 26 | 300 runs were finished and intact; the 6 runs in training (pooled, h0 = 0.10, seeds 1001 to 1006) were deleted and trained again from step 0 with the same seeds; nothing was resumed | `PREREGISTRATION.md`, Deviations |
+| Models on the Release `final-models` | All 8 setting zips uploaded and their SHA-256 matched (plus the optional tuning-search zip); the ablation zip follows | `results/final/model_checksums.sha256`, `fetch_models.py` |
+| Ablations (30 runs) | Launched Nov 29 with the owner's word, after `test_ablations.py` passed; training | `python experiments/scripts/final_runs.py --launch-ablations --allow-final-seeds`, `results/final/ablations/<arm>/` |
+| Evaluation pool | Still locked; no final run has been scored | |
 
 Rule tuning was corrected on Nov 20: each threshold family is also scored at the best vector of every
 family it contains (`PREREGISTRATION.md`, "Checks triggered before the tag"). The best rule is
@@ -50,7 +57,7 @@ setting not yet started gets 10 seeds; launch order primary, H4b arm, other sett
 the 30 ablation runs (Nov 21).
 
 **Final-run models are not in git.** They stay in `results/final/` on the training machine
-(`.gitignore`) and will be attached to a GitHub Release; every other file of a run is committed.
+(`.gitignore`) and are attached to the GitHub Release `final-models`; every other file of a run is committed.
 The tuning models already in the repository stay.
 
 **Still locked:** the evaluation episode pool (`hiring/config.py`); it is opened only for the final paired evaluation, on the owner's word. Final training seeds 1001 to 1015 are used only by `final_runs.py`.
