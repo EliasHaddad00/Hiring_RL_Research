@@ -9,10 +9,11 @@ Status: gates G1 (simulator trusted) and G2 (yardsticks built, first agents trai
 pre-registration tagged, all 360 main final runs trained). No run has been scored on the evaluation
 episodes: there are no reported results yet.
 
-## Where the project stands (Nov 29, 2026)
+## Where the project stands (Nov 30, 2026)
 
 Working towards gate G4 (Dec 9): every run evaluated, every decision rule applied, figures regenerate with one command.
-The ablation runs are training; scoring on the evaluation episodes waits for them and for the owner's word.
+All training is finished: the 360 main runs (Nov 28) and the 30 ablation runs (Nov 30). The code freeze has ended.
+Next step: scoring every run and rule on the evaluation episodes (`score_final.py --allow-evaluation-pool`, on the owner's word).
 Read `CLAUDE.md` first (binding rules), then `PREREGISTRATION.md` and `results/g2/README.md` (index of every result file).
 
 | Step | State | Where |
@@ -26,9 +27,10 @@ Read `CLAUDE.md` first (binding rules), then `PREREGISTRATION.md` and `results/g
 | Final seeds launched | Launched Nov 21 with the owner's word; log in `results/final/launch_log.txt`. A stopped launch is continued with the same command | `python experiments/scripts/final_runs.py --launch --allow-final-seeds` |
 | Main final runs (360) | All finished Nov 28, 15 seeds in every block (the Dec 4 cutoff never applied). All pass the integrity check (files complete, model zips intact, checksums match) | `results/final/<setting>_<estimate>/` |
 | Power outage, Nov 26 | 300 runs were finished and intact; the 6 runs in training (pooled, h0 = 0.10, seeds 1001 to 1006) were deleted and trained again from step 0 with the same seeds; nothing was resumed | `PREREGISTRATION.md`, Deviations |
-| Models on the Release `final-models` | All 8 setting zips uploaded and their SHA-256 matched (plus the optional tuning-search zip); the ablation zip follows | `results/final/model_checksums.sha256`, `fetch_models.py` |
-| Ablations (30 runs) | Launched Nov 29 with the owner's word, after `test_ablations.py` passed; training | `python experiments/scripts/final_runs.py --launch-ablations --allow-final-seeds`, `results/final/ablations/<arm>/` |
-| Evaluation pool | Still locked; no final run has been scored | |
+| Models on the Release `final-models` | All 8 setting zips uploaded and their SHA-256 matched (plus the optional tuning-search zip), and `models_ablations.zip` (Nov 30) | `results/final/model_checksums.sha256`, `fetch_models.py` |
+| Ablations (30 runs) | Launched Nov 29 with the owner's word, after `test_ablations.py` passed; all 10 arms finished Nov 30 (30 runs), each with its registered override, all pass the integrity check | `python experiments/scripts/final_runs.py --launch-ablations --allow-final-seeds`, `results/final/ablations/<arm>/` |
+| Code freeze | Ended Nov 30 with the last final run | |
+| Evaluation pool | Still locked; no final run has been scored. Scoring is the next step (gate G4) | `score_final.py --allow-evaluation-pool` |
 
 Rule tuning was corrected on Nov 20: each threshold family is also scored at the best vector of every
 family it contains (`PREREGISTRATION.md`, "Checks triggered before the tag"). The best rule is
