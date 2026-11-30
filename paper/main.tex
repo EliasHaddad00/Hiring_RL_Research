@@ -2,7 +2,7 @@
 % contribution statement (context/Final Project - 2026.pdf).
 % State on Nov 21, 2026 (final runs still training):
 %   COMPLETE   Sections 3 (problem), 4 (approach), 5 (protocol), 6.1 and 6.2 (rules, bound, estimates)
-%   DRAFT      Abstract, Sections 1 and 2: for the owner to revise
+%   REVISED    Abstract, Sections 1 and 2 (Nov 30): search record in notes/research_notes/Paper front matter sources/
 %   SKELETON   Sections 6.3 to 6.5 and 7: every \pending{} waits for the final runs or the evaluation pool
 % No number from tuning seeds or development episodes is given as a result. Numbers marked
 % \prov are in-sample (tuning episodes) and are replaced when the evaluation pool is opened.
@@ -54,29 +54,41 @@
 
 % ---------------------------------------------------------------------------------------------
 \begin{abstract}
-  \draft{abstract}
-  An employer who interviews a candidate learns more about them but gives competitors another day
-  to hire them. We study this race in a simulator of our own: three roles, sixty days, candidates
-  with hidden quality, costly interviews, and competitors who take the strongest candidates
-  first. Before training any agent we build three yardsticks: tuned decision rules, the exact
-  optimum of a small instance, and an upper bound on the full problem. We then test two ideas with
-  masked proximal policy optimization: an actor that scores each candidate separately, and a
-  quality estimate corrected for the fact that candidates who are still available are a weaker
-  group. Hypotheses, margins, seeds and the decision rule were fixed in a tagged pre-registration
-  before the final runs. \pending{one sentence per research question, selected by the decision
-  rule: rules against the bound; PPO against the exact optimum and against the best rule; index
-  against unrestricted actor; naive against corrected estimate.}
+  An employer who interviews a candidate learns more about them, but gives competitors another
+  day to hire them, and the strongest candidates are the first to go. We study this race in a
+  simulator of our own: roles to fill before a deadline, candidates with hidden quality and noisy
+  resumes, costly interviews whose results arrive the next day, poaching that rises with quality,
+  and offers that are declined more often the longer a candidate has waited. Before training any
+  agent we build three yardsticks: tuned decision rules, the exact optimum of a small instance, and
+  a Lagrangian upper bound on the full problem. We then test two ideas with masked proximal policy
+  optimization (PPO): an actor that scores every candidate with one shared network, and a quality
+  estimate corrected for the fact that the candidates still available are a weaker group.
+  Hypotheses, margins, seeds and the decision rule were fixed in a tagged pre-registration before
+  the final runs. On the small instance the best tuned rule earns 96.3\% of the exact optimum.
+  \pending{one sentence per remaining research question, selected by the decision rule: rules
+  against the bound; PPO against the exact optimum and against the best rule; index against
+  unrestricted actor; naive against corrected estimate.}
 \end{abstract}
 
 % ---------------------------------------------------------------------------------------------
 \section{Introduction}
 \label{sec:intro}
-\draft{whole section, for the owner to revise}
 
-Hiring is a search under time pressure. Each interview sharpens the employer's estimate of a
+Hiring is a search under time pressure. An interview sharpens the employer's estimate of a
 candidate, but its result arrives a day later, and in that day the candidate may accept another
-job; strong candidates go first. We model this as a partially observable decision problem and
-ask four questions. \textbf{RQ1}: how close do simple, tuned rules get to the best achievable
+job. The strongest candidates are the likeliest to go, and a candidate who has waited is more
+likely to turn an offer down. Every day the employer must decide whom to interview, whom to make
+an offer to, and whom to let wait.
+
+Close relatives of this problem are well understood. Pandora's problem prices costly
+inspection, and Lagrangian relaxation gives index policies and upper bounds when many items
+compete for a few selections (\cref{sec:related}). None of these covers departures that depend
+on hidden quality together with delayed interview results, declining acceptance and several
+roles, so the optimal policy of our problem is unknown. That makes it a natural test for
+reinforcement learning, and an easy one to over-read: a learned policy that beats a weak rule
+shows little. We therefore build the yardsticks first and judge every agent against them.
+
+We ask four questions. \textbf{RQ1}: how close do simple, tuned rules get to the best achievable
 payoff? \textbf{RQ2}: does a learned policy reach the optimum where it can be computed, and match
 or beat the best rule on the full problem? \textbf{RQ3}: is a policy that scores each candidate
 separately (index-structured) enough once candidates can leave? \textbf{RQ4}: does correcting
@@ -84,23 +96,25 @@ the quality estimate for survival change decisions and payoff?
 
 We contribute (i) a simulator in which rules and learned agents act through the same interface
 (\cref{sec:problem}); (ii) three yardsticks built before any agent was trained: tuned rules, the
-exact optimum of a small instance, and a Lagrangian upper bound (\cref{sec:yardsticks}); and
-(iii) a pre-registered comparison of three actors and two estimates with equal tuning budgets
-and a 2\% equivalence margin (\cref{sec:protocol}). We wrote down in advance that the agents
-would most likely tie the best rule; a tie is a planned outcome here.
+exact optimum of a small instance, and a Lagrangian upper bound (\cref{sec:yardsticks}); (iii)
+an index-structured, a pooled and an unrestricted actor, which separate the effect of symmetry
+from that of pool awareness, and a survival-aware estimate (\cref{sec:methods}); and (iv) a
+pre-registered comparison with equal tuning budgets and a 2\% equivalence margin
+(\cref{sec:protocol}). We wrote down in advance that the agents would most likely tie the best
+rule; a tie is a planned outcome here, not a failure.
 \pending{headline verdicts, one per question.}
 
 % ---------------------------------------------------------------------------------------------
 \section{Background and Related Work}
 \label{sec:related}
-\draft{whole section, for the owner to revise. Only sources that were opened are cited; the
-reading depth of each is noted in references.bib.}
 
 \textbf{Costly inspection and index policies.} Paying to learn the value of an option before
 choosing it is the subject of Pandora's problem. Recent variants add deadlines after which a box
-can no longer be opened or selected~\citep{qin2026} and staged inspection, a cheap partial
-opening before a full one, with job recruitment as a motivating case~\citep{aouad2025}. Our
-candidates combine staged inspection with limited availability, but availability ends at a
+can no longer be opened or selected~\citep{qin2026}, staged inspection, a cheap partial opening
+before a full one, with job recruitment as a motivating case~\citep{aouad2025}, and alternatives
+that may vanish during the search and are acquired only with some probability~\citep{brownuru2024}.
+These models are solved by threshold or index rules, without learning. Our candidates combine
+staged inspection with uncertain acceptance and limited availability, but availability ends at a
 random time that depends on hidden quality, and several roles are filled from a stream of
 arrivals. \citet{brown2020} study problems in which a decision maker repeatedly selects among
 many items, with screening a fixed set of applicants as one example. They relax the constraint
@@ -111,21 +125,29 @@ the state of a single restless-bandit arm to its Whittle index~\citep{nakhleh202
 index-structured actor also scores each candidate from that candidate's state, but it is trained
 end to end by policy gradient and is not required to be a Whittle index.
 
+\textbf{Selection by departure.} When members of a population leave at rates that depend on a
+hidden trait, those who remain are a selected group: in mortality, the frailest die first and
+the survivors' average frailty falls~\citep{vaupel1985}; among the unemployed, the able find work
+first, so the long-term unemployed are a weaker group and their duration is a signal of ability,
+which economists call dynamic selection~\citep{jarosch2019}. Our survival-aware estimate is
+this standard Bayesian correction applied to each waiting candidate; what we test is whether a
+learned hiring policy needs it.
+
 \textbf{Learning method.} We use proximal policy optimization~\citep{schulman2017} with invalid
 actions masked~\citep{huang2022}, as implemented in Stable-Baselines3~\citep{raffin2021}; the
 pooled actor adds a permutation-invariant summary of the candidate set in the manner of Deep
 Sets~\citep{zaheer2017}. We treat the training seed as the unit of analysis and report interval
-estimates, following \citet{agarwal2021}. That candidates who remain available are a selected,
-weaker group is a known effect in duration models \pending{cite a source once one has been
-opened; none has been yet}.
+estimates, following \citet{agarwal2021}.
 
-\textbf{Novelty.} To our knowledge, and within a literature search completed on 12 November
-2026 \draft{state the search scope: databases and query terms; the search record is
-notes/prior\_art\_and\_novelty.md}, no published work trains and evaluates a learned policy for
-this combined setting: sequential costly interviews, quality-dependent departures, declining
-acceptance and a deadline, measured against an exact optimum and an upper bound. We do not claim
-to be the first to learn index policies, to show that index policies can fail, or to observe
-that survival biases a quality estimate.
+\textbf{Novelty.} We searched OpenAlex (by keyword, and the papers citing \citet{brown2020},
+\citet{aouad2025}, \citet{nakhleh2021} and \citet{qin2026}), the Consensus paper index, OpenReview
+and the web on 12 and 30 November 2026, combining reinforcement learning or learned policies
+with hiring, secretary and Pandora problems, abandonment, survivorship and index policies; Google
+Scholar and arXiv's own search were not reachable. To our knowledge, and within that search, no
+published work trains and evaluates a learned policy for this combined setting: sequential costly
+interviews, quality-dependent departures, declining acceptance and a deadline, measured against
+an exact optimum and an upper bound. We do not claim to be the first to learn index policies, to
+show that index policies can fail, or to observe that survival biases a quality estimate.
 
 % ---------------------------------------------------------------------------------------------
 \section{Problem and Simulator}
