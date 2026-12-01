@@ -6,14 +6,14 @@ MaskablePPO and compared against tuned rules, an exact optimum on a small instan
 
 Status: gates G1 (simulator trusted) and G2 (yardsticks built, first agents trained) passed; see
 `results/g1/G1_STATUS.md` and `results/g2/G2_STATUS.md`. Gate G3 passed (configurations frozen,
-pre-registration tagged, all 360 main final runs trained). No run has been scored on the evaluation
-episodes: there are no reported results yet.
+pre-registration tagged, all 360 main final runs trained). Every run and rule is scored on the evaluation
+episodes and the decision rule is applied (`results/final/verdicts.txt`); the paper text does not use these results yet.
 
-## Where the project stands (Nov 30, 2026)
+## Where the project stands (Dec 1, 2026)
 
 Working towards gate G4 (Dec 9): every run evaluated, every decision rule applied, figures regenerate with one command.
 All training is finished: the 360 main runs (Nov 28) and the 30 ablation runs (Nov 30). The code freeze has ended.
-Next step: scoring every run and rule on the evaluation episodes (`score_final.py --allow-evaluation-pool`, on the owner's word).
+Scoring on the evaluation episodes and the verdicts are done (Dec 1). Next step: the paper results (`paper/main.tex` still has the earlier text).
 Read `CLAUDE.md` first (binding rules), then `PREREGISTRATION.md` and `results/g2/README.md` (index of every result file).
 
 | Step | State | Where |
@@ -30,7 +30,10 @@ Read `CLAUDE.md` first (binding rules), then `PREREGISTRATION.md` and `results/g
 | Models on the Release `final-models` | All 8 setting zips uploaded and their SHA-256 matched (plus the optional tuning-search zip), and `models_ablations.zip` (Nov 30) | `results/final/model_checksums.sha256`, `fetch_models.py` |
 | Ablations (30 runs) | Launched Nov 29 with the owner's word, after `test_ablations.py` passed; all 10 arms finished Nov 30 (30 runs), each with its registered override, all pass the integrity check | `python experiments/scripts/final_runs.py --launch-ablations --allow-final-seeds`, `results/final/ablations/<arm>/` |
 | Code freeze | Ended Nov 30 with the last final run | |
-| Evaluation pool | Still locked; no final run has been scored. Scoring is the next step (gate G4) | `score_final.py --allow-evaluation-pool` |
+| Scoring (gate G4) | Done. The evaluation pool was opened once, on the owner's word (Nov 30): 1,777 items (390 runs, every tuned rule) on the 10,000 evaluation episodes, one pass, no failure, nothing rescored. Scoring took 19 hours (09:34 Nov 30 to 04:28 Dec 1) against the 6.5 hour estimate (the owner's figure; the estimate given at the launch was 15 to 26 hours) | `results/final/score_log.txt` |
+| Verdicts | Done Dec 1 with `apply_decision_rule.py`, as registered, no file changed. H1a holds; H1b does not hold; H2a holds for the pooled and unrestricted actors, not for the index actor; H2b holds for all three actors (equivalent to the best rule); H3 does not hold; H4a holds; H4b does not hold (payoffs equivalent, no gain in speed) | `results/final/verdicts.txt`, `verdicts.json` |
+| Tables and figures | Regenerated Dec 1 from the evaluation scores (`make_figures.py`) | `paper/tables/`, `paper/figures/` |
+| Paper results | Next: `paper/main.tex` has not been changed to the final numbers | |
 
 Rule tuning was corrected on Nov 20: each threshold family is also scored at the best vector of every
 family it contains (`PREREGISTRATION.md`, "Checks triggered before the tag"). The best rule is
