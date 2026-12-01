@@ -1,0 +1,14 @@
+{
+ "episodes": 1000,
+ "steps": 47782,
+ "per_100_episodes": {
+  "offer too early": 61.7,
+  "offer too late": 6.7,
+  "wrong candidate": 1.3,
+  "unneeded interview": 109.0,
+  "missed interview": 50.8
+ },
+ "loss_per_episode": null,
+ "reference": "best tuned rule",
+ "pool": "evaluation"
+}

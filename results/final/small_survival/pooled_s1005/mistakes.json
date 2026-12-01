@@ -1,0 +1,20 @@
+{
+ "episodes": 1000,
+ "steps": 10176,
+ "per_100_episodes": {
+  "offer too early": 11.1,
+  "offer too late": 1.7,
+  "wrong candidate": 0.5,
+  "unneeded interview": 10.1,
+  "missed interview": 13.8
+ },
+ "loss_per_episode": {
+  "offer too early": 0.002531030696442796,
+  "offer too late": 0.00036126469654586946,
+  "wrong candidate": 1.8608297706318723e-05,
+  "unneeded interview": 0.0004830241855351031,
+  "missed interview": 0.0009438587598344783
+ },
+ "reference": "exact solver",
+ "pool": "evaluation"
+}
