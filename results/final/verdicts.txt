@@ -1,0 +1,93 @@
+Final results: evaluation episodes, final training seeds.
+Decision rule: 95% bootstrap interval of the paired difference against a margin of 2% of the comparator's payoff;
+equivalent (inside the margin) takes precedence, then better, worse, inconclusive (PREREGISTRATION.md).
+
+Choices where the pre-registered wording is open (configs/decision_rule.yaml):
+  resample = seeds_and_episodes
+  statistic = iqm
+  pair_seeds = False
+  ppo_actor = each
+  multiplicity_family = h2b
+  multiplicity_form = bonferroni_intervals
+  h2a_basis = interval
+  h1b_settings = all_full
+  h1b_shortfall = percent
+  trend = monotone_points
+  h3_zero_setting = h0_0
+  h4a_pairing = swapped
+  h4a_families = best_rule
+  h4a_raises = better
+  h4a_measurable = interval_above_zero
+  h4b_comparator = survival
+  h4b_target = own_95
+  h4b_speed = interval
+
+H1a: HOLDS
+    best tuned rule (one_interview, survival): exact value 0.61006, 96.33% of the optimum 0.63333 (asked: at least 95%)
+
+H1b: DOES NOT HOLD
+    none        best rule up_to_two_interviews (survival) 4.0044, bound 4.3412: 92.24% (+-0.63)
+    h0_0        best rule price_directed (naive) 3.9021, bound 4.2898: 90.96% (+-0.62)
+    h0_0.02     best rule price_directed (survival) 3.7250, bound 4.1580: 89.59% (+-0.67)
+    h0_0.05     best rule price_directed (survival) 3.5637, bound 3.9848: 89.43% (+-0.72)
+    h0_0.10     best rule price_directed (survival) 3.3831, bound 3.7684: 89.78% (+-0.74)
+    calibrated  best rule price_directed (survival) 2.3460, bound 2.6506: 88.51% (+-1.17)
+    inside 85 to 91% at none, h0_0, h0_0.02, h0_0.05, h0_0.10, calibrated: no
+    shortfall (percent) at h0 = 0, 0.02, 0.05, 0.10: 9.037, 10.413, 10.567, 10.225; last minus first [+0.237, +2.165]; grows with h0: no
+
+H2a: INDEX: DOES NOT HOLD; POOLED: HOLDS; UNRESTRICTED: HOLDS
+    index         15 seeds, exact values 0.60408 to 0.62938, mean 98.30% of the optimum; minus optimum -0.0078 [-0.0138, -0.0062], margin 0.0127: worse
+    pooled        15 seeds, exact values 0.62590 to 0.63113, mean 99.25% of the optimum; minus optimum -0.0048 [-0.0056, -0.0039], margin 0.0127: equivalent
+    unrestricted  15 seeds, exact values 0.62566 to 0.62949, mean 99.22% of the optimum; minus optimum -0.0048 [-0.0051, -0.0045], margin 0.0127: equivalent
+
+H2b: INDEX: HOLDS; POOLED: HOLDS; UNRESTRICTED: HOLDS
+    comparator: price_directed (survival), 3.5637
+    index         15 seeds, minus rule -0.0058 [-0.0252, +0.0156], margin 0.0713: equivalent; t-test against the rule's score p = 0.1747
+    pooled        15 seeds, minus rule +0.0128 [-0.0067, +0.0321], margin 0.0713: equivalent; t-test against the rule's score p = 0.0000
+    unrestricted  15 seeds, minus rule -0.0439 [-0.0665, -0.0237], margin 0.0713: equivalent; t-test against the rule's score p = 0.0000
+
+H3: DOES NOT HOLD
+    h0_0      unrestricted minus index -0.1071 [-0.1428, -0.0643], margin 0.0764: worse; Welch p = 0.0002
+    h0_0.02   unrestricted minus index -0.0748 [-0.0918, -0.0519], margin 0.0742: worse; Welch p = 0.0000
+    h0_0.05   unrestricted minus index -0.0381 [-0.0511, -0.0279], margin 0.0712: equivalent; Welch p = 0.0000
+    h0_0.10   unrestricted minus index -0.0178 [-0.0286, -0.0066], margin 0.0672: equivalent; Welch p = 0.0000
+    difference at h0_0, h0_0.02, h0_0.05, h0_0.10: -0.1071, -0.0748, -0.0381, -0.0178; last minus first [+0.0503, +0.1221]; increases with h0: yes
+
+H4a: HOLDS
+    h0_0.05  price_directed         survival-aware minus naive (swapped) +0.0635 [+0.0473, +0.0794], margin 0.0700: better; raises payoff: yes; decision changed on 0.87% of candidate-days [0.82, 0.91] (1000 episodes): measurable
+    h0_0.10  price_directed         survival-aware minus naive (swapped) +0.0792 [+0.0613, +0.0967], margin 0.0661: better; raises payoff: yes; decision changed on 1.52% of candidate-days [1.44, 1.60] (1000 episodes): measurable
+    unit: the episode (a rule has no training seed); bootstrap over paired episodes
+
+H4b: INDEX: DOES NOT HOLD; POOLED: DOES NOT HOLD; UNRESTRICTED: DOES NOT HOLD
+    index         naive minus survival-aware -0.0071 [-0.0228, +0.0044], margin 0.0712: equivalent; Welch p = 0.0745; steps to 3.395 (median): survival-aware 600,000, naive 450,000, naive minus survival-aware [-150,000, +450,000]; fewer steps: no
+    pooled        naive minus survival-aware +0.0006 [-0.0081, +0.0099], margin 0.0715: equivalent; Welch p = 0.6666; steps to 3.420 (median): survival-aware 900,000, naive 1,050,000, naive minus survival-aware [-150,000, +450,000]; fewer steps: no
+    unrestricted  naive minus survival-aware -0.0090 [-0.0208, +0.0013], margin 0.0704: equivalent; Welch p = 0.0166; steps to 3.321 (median): survival-aware 1,500,000, naive 1,500,000, naive minus survival-aware [-450,000, +300,000]; fewer steps: no
+
+Multiplicity (bonferroni, family of 3): H2b index p = 0.1747, adjusted 0.5242; H2b pooled p = 0.0000, adjusted 0.0001; H2b unrestricted p = 0.0000, adjusted 0.0000
+The intervals of the family's comparisons above are at the 98.33% level.
+
+Plateau test (flat: the 95% interval of the change lies inside +-1% of the final payoff):
+    calibrated_survival  index         15 runs, change over the last 20% +0.0181 [-0.0041, +0.0411], band +-0.0231: inconclusive
+    calibrated_survival  pooled        15 runs, change over the last 20% +0.0149 [-0.0003, +0.0317], band +-0.0234: inconclusive
+    calibrated_survival  unrestricted  15 runs, change over the last 20% +0.0646 [+0.0407, +0.0870], band +-0.0224: changing
+    h0_0.02_survival     index         15 runs, change over the last 20% +0.0193 [+0.0008, +0.0451], band +-0.0370: changing
+    h0_0.02_survival     pooled        15 runs, change over the last 20% +0.0060 [-0.0023, +0.0212], band +-0.0373: flat
+    h0_0.02_survival     unrestricted  15 runs, change over the last 20% +0.0407 [+0.0228, +0.0691], band +-0.0363: changing
+    h0_0.05_naive        index         15 runs, change over the last 20% +0.0056 [-0.0067, +0.0185], band +-0.0356: flat
+    h0_0.05_naive        pooled        15 runs, change over the last 20% +0.0054 [-0.0070, +0.0174], band +-0.0358: flat
+    h0_0.05_naive        unrestricted  15 runs, change over the last 20% +0.0281 [+0.0157, +0.0443], band +-0.0351: changing
+    h0_0.05_survival     index         15 runs, change over the last 20% +0.0287 [+0.0130, +0.0471], band +-0.0357: changing
+    h0_0.05_survival     pooled        15 runs, change over the last 20% +0.0051 [-0.0065, +0.0169], band +-0.0358: flat
+    h0_0.05_survival     unrestricted  15 runs, change over the last 20% +0.0364 [+0.0234, +0.0523], band +-0.0353: changing
+    h0_0.10_survival     index         15 runs, change over the last 20% +0.0173 [+0.0056, +0.0339], band +-0.0337: changing
+    h0_0.10_survival     pooled        15 runs, change over the last 20% +0.0036 [-0.0060, +0.0140], band +-0.0339: flat
+    h0_0.10_survival     unrestricted  15 runs, change over the last 20% +0.0330 [+0.0164, +0.0521], band +-0.0335: changing
+    h0_0_survival        index         15 runs, change over the last 20% +0.0157 [-0.0070, +0.0421], band +-0.0381: inconclusive
+    h0_0_survival        pooled        15 runs, change over the last 20% +0.0180 [+0.0076, +0.0285], band +-0.0389: flat
+    h0_0_survival        unrestricted  15 runs, change over the last 20% +0.0726 [+0.0476, +0.1077], band +-0.0370: changing
+    none_survival        index         15 runs, change over the last 20% +0.0270 [+0.0101, +0.0464], band +-0.0404: changing
+    none_survival        pooled        15 runs, change over the last 20% -0.0047 [-0.0166, +0.0102], band +-0.0407: flat
+    none_survival        unrestricted  15 runs, change over the last 20% +0.0476 [+0.0290, +0.0683], band +-0.0391: changing
+    small_survival       index         15 runs, change over the last 20% +0.0015 [-0.0049, +0.0069], band +-0.0061: inconclusive
+    small_survival       pooled        15 runs, change over the last 20% +0.0010 [-0.0035, +0.0052], band +-0.0062: flat
+    small_survival       unrestricted  15 runs, change over the last 20% +0.0018 [-0.0026, +0.0058], band +-0.0062: flat

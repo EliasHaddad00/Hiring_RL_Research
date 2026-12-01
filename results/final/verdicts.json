@@ -1,0 +1,112 @@
+{
+ "stand_in": false,
+ "choices": {
+  "resample": "seeds_and_episodes",
+  "statistic": "iqm",
+  "pair_seeds": false,
+  "ppo_actor": "each",
+  "multiplicity_family": "h2b",
+  "multiplicity_form": "bonferroni_intervals",
+  "h2a_basis": "interval",
+  "h1b_settings": "all_full",
+  "h1b_shortfall": "percent",
+  "trend": "monotone_points",
+  "h3_zero_setting": "h0_0",
+  "h4a_pairing": "swapped",
+  "h4a_families": "best_rule",
+  "h4a_raises": "better",
+  "h4a_measurable": "interval_above_zero",
+  "h4b_comparator": "survival",
+  "h4b_target": "own_95",
+  "h4b_speed": "interval"
+ },
+ "undecided": [],
+ "p": {
+  "H2b index": 0.17473651488578076,
+  "H2b pooled": 3.5581206052637955e-05,
+  "H2b unrestricted": 1.5736274582357615e-12
+ },
+ "p_adjusted": {
+  "H2b index": 0.5242095446573423,
+  "H2b pooled": 0.00010674361815791387,
+  "H2b unrestricted": 4.7208823747072844e-12
+ },
+ "hypotheses": {
+  "H1a": {
+   "verdict": "holds",
+   "lines": [
+    "best tuned rule (one_interview, survival): exact value 0.61006, 96.33% of the optimum 0.63333 (asked: at least 95%)"
+   ]
+  },
+  "H1b": {
+   "verdict": "does not hold",
+   "in_range": false,
+   "grows": false,
+   "lines": [
+    "none        best rule up_to_two_interviews (survival) 4.0044, bound 4.3412: 92.24% (+-0.63)",
+    "h0_0        best rule price_directed (naive) 3.9021, bound 4.2898: 90.96% (+-0.62)",
+    "h0_0.02     best rule price_directed (survival) 3.7250, bound 4.1580: 89.59% (+-0.67)",
+    "h0_0.05     best rule price_directed (survival) 3.5637, bound 3.9848: 89.43% (+-0.72)",
+    "h0_0.10     best rule price_directed (survival) 3.3831, bound 3.7684: 89.78% (+-0.74)",
+    "calibrated  best rule price_directed (survival) 2.3460, bound 2.6506: 88.51% (+-1.17)",
+    "inside 85 to 91% at none, h0_0, h0_0.02, h0_0.05, h0_0.10, calibrated: no",
+    "shortfall (percent) at h0 = 0, 0.02, 0.05, 0.10: 9.037, 10.413, 10.567, 10.225; last minus first [+0.237, +2.165]; grows with h0: no"
+   ]
+  },
+  "H2a": {
+   "verdict": "index: does not hold; pooled: holds; unrestricted: holds",
+   "by_actor": {
+    "index": "worse",
+    "pooled": "equivalent",
+    "unrestricted": "equivalent"
+   },
+   "lines": [
+    "index         15 seeds, exact values 0.60408 to 0.62938, mean 98.30% of the optimum; minus optimum -0.0078 [-0.0138, -0.0062], margin 0.0127: worse",
+    "pooled        15 seeds, exact values 0.62590 to 0.63113, mean 99.25% of the optimum; minus optimum -0.0048 [-0.0056, -0.0039], margin 0.0127: equivalent",
+    "unrestricted  15 seeds, exact values 0.62566 to 0.62949, mean 99.22% of the optimum; minus optimum -0.0048 [-0.0051, -0.0045], margin 0.0127: equivalent"
+   ]
+  },
+  "H2b": {
+   "verdict": "index: holds; pooled: holds; unrestricted: holds",
+   "by_actor": {
+    "index": "equivalent",
+    "pooled": "equivalent",
+    "unrestricted": "equivalent"
+   },
+   "lines": [
+    "comparator: price_directed (survival), 3.5637",
+    "index         15 seeds, minus rule -0.0058 [-0.0252, +0.0156], margin 0.0713: equivalent; t-test against the rule's score p = 0.1747",
+    "pooled        15 seeds, minus rule +0.0128 [-0.0067, +0.0321], margin 0.0713: equivalent; t-test against the rule's score p = 0.0000",
+    "unrestricted  15 seeds, minus rule -0.0439 [-0.0665, -0.0237], margin 0.0713: equivalent; t-test against the rule's score p = 0.0000"
+   ]
+  },
+  "H3": {
+   "verdict": "does not hold",
+   "at_zero": "worse",
+   "grows": true,
+   "lines": [
+    "h0_0      unrestricted minus index -0.1071 [-0.1428, -0.0643], margin 0.0764: worse; Welch p = 0.0002",
+    "h0_0.02   unrestricted minus index -0.0748 [-0.0918, -0.0519], margin 0.0742: worse; Welch p = 0.0000",
+    "h0_0.05   unrestricted minus index -0.0381 [-0.0511, -0.0279], margin 0.0712: equivalent; Welch p = 0.0000",
+    "h0_0.10   unrestricted minus index -0.0178 [-0.0286, -0.0066], margin 0.0672: equivalent; Welch p = 0.0000",
+    "difference at h0_0, h0_0.02, h0_0.05, h0_0.10: -0.1071, -0.0748, -0.0381, -0.0178; last minus first [+0.0503, +0.1221]; increases with h0: yes"
+   ]
+  },
+  "H4a": {
+   "verdict": "holds",
+   "lines": [
+    "h0_0.05  price_directed         survival-aware minus naive (swapped) +0.0635 [+0.0473, +0.0794], margin 0.0700: better; raises payoff: yes; decision changed on 0.87% of candidate-days [0.82, 0.91] (1000 episodes): measurable",
+    "h0_0.10  price_directed         survival-aware minus naive (swapped) +0.0792 [+0.0613, +0.0967], margin 0.0661: better; raises payoff: yes; decision changed on 1.52% of candidate-days [1.44, 1.60] (1000 episodes): measurable",
+    "unit: the episode (a rule has no training seed); bootstrap over paired episodes"
+   ]
+  },
+  "H4b": {
+   "verdict": "index: does not hold; pooled: does not hold; unrestricted: does not hold",
+   "lines": [
+    "index         naive minus survival-aware -0.0071 [-0.0228, +0.0044], margin 0.0712: equivalent; Welch p = 0.0745; steps to 3.395 (median): survival-aware 600,000, naive 450,000, naive minus survival-aware [-150,000, +450,000]; fewer steps: no",
+    "pooled        naive minus survival-aware +0.0006 [-0.0081, +0.0099], margin 0.0715: equivalent; Welch p = 0.6666; steps to 3.420 (median): survival-aware 900,000, naive 1,050,000, naive minus survival-aware [-150,000, +450,000]; fewer steps: no",
+    "unrestricted  naive minus survival-aware -0.0090 [-0.0208, +0.0013], margin 0.0704: equivalent; Welch p = 0.0166; steps to 3.321 (median): survival-aware 1,500,000, naive 1,500,000, naive minus survival-aware [-450,000, +300,000]; fewer steps: no"
+   ]
+  }
+ }
+}
