@@ -497,3 +497,57 @@ because each reverses something written here earlier.
   configuration and code, by the same launch command. No seed is dropped or replaced, no result
   was looked at to decide this, and the evaluation pool stays locked. The block's `seeds.json`
   (15 seeds, written Nov 25) is unchanged, so the Dec 4 cutoff rule does not apply to it.
+
+## Notes recorded after scoring (not deviations)
+
+- **Dec 2, 2026: the plateau test of the final runs, its caveats, and an exploratory follow-up.**
+  Written after the verdicts (`results/final/verdicts.txt`, Dec 1) and before any run of the
+  follow-up below was started. Nothing here changes a verdict, a score or the decision rule.
+
+  *What the registered test found.* The plateau test was applied as written (final model minus the
+  model saved at 80% of training, 4,000 development episodes, interquartile mean over the 15
+  seeds, flat only if the 95% interval lies inside +-1% of the final payoff). Its labels stand.
+  The change is given in payoff and in percent of the final payoff.
+  - Unrestricted actor: "changing" at all seven full-problem blocks. No pressure +0.048 (1.2%),
+    h0 = 0 +0.073 (2.0%), h0 = 0.02 +0.041 (1.1%), h0 = 0.05 +0.036 (1.0%), h0 = 0.05 with the
+    naive estimate +0.028 (0.8%), h0 = 0.10 +0.033 (1.0%), calibrated +0.065 (2.9%). All 15 seeds
+    rise in every one of these blocks. Flat on the small instance (+0.002, 0.3%).
+  - Index-structured actor: "changing" at no pressure +0.027 (0.7%), h0 = 0.02 +0.019 (0.5%),
+    h0 = 0.05 +0.029 (0.8%) and h0 = 0.10 +0.017 (0.5%); "inconclusive" at h0 = 0 +0.016 (0.4%),
+    calibrated +0.018 (0.8%) and the small instance +0.002 (0.3%); flat at h0 = 0.05 with the
+    naive estimate +0.006 (0.2%).
+  - Pooled actor: flat everywhere (-0.005 to +0.018, at most 0.5%) except calibrated, which is
+    "inconclusive" (+0.015, 0.6%).
+
+  *Caveats noticed after scoring.*
+  1. The learning rate falls linearly to zero, so the last fifth of training carries about 4% of
+     the summed step size (the last fifth of a triangle). A small late change is what this
+     schedule produces whether or not a longer run would gain more; the test describes the end of
+     this schedule and does not show what more steps would give.
+  2. The labels are not ordered by the size of the change. The pooled actor at h0 = 0 is "flat"
+     with +0.5%, the index-structured actor at h0 = 0.02 is "changing" with +0.5%, and the
+     index-structured actor on the calibrated scenario is "inconclusive" with +0.8%. The label
+     depends on the width of the interval as much as on the change.
+  3. The index-structured label at h0 = 0.10 is borderline: the upper limit of the interval is
+     0.0339 against a band of 0.0337. Two ten-thousandths lower and the label would be "flat".
+  4. The doubling test that fixed the length of 10 million steps (`results/g2/doubling.txt`,
+     Nov 16) used the starting hyperparameters (width 64, learning rate 3e-4, clip range 0.2,
+     discount 0.999) at h0 = 0.05 only. The final runs use configuration 8 (width 256, learning
+     rate 2.28e-4, clip range 0.1, discount 1.0). The evidence that 10 million steps suffice for
+     configuration 8, and at settings other than h0 = 0.05, is therefore indirect.
+
+  *Consequence.* Verdicts that involve the unrestricted actor hold at the registered training
+  length: H3 most of all, and in H2b the size of its shortfall against the rule. They do not
+  separate an effect of the architecture from an effect of training length.
+
+  *Exploratory follow-up, recorded here before it runs.* The doubling test is repeated with the
+  frozen configuration 8 for the unrestricted actor, with the pooled actor (same configuration)
+  as control: 10 against 20 million steps, tuning seeds 101 to 103, at h0 = 0 (where the
+  unrestricted shortfall and late gain are largest) and at h0 = 0.05 (the 10-million-step runs
+  there are the tuning finalists, `results/g3/ppo_tuning/finals/<actor>/c08_s<seed>`). Scored
+  greedy on the 4,000 development episodes, paired by seed and episode; reported are the gain
+  from 10 to 20 million steps with its 95% interval, its label under the +-1% rule, and the
+  unrestricted-minus-pooled gap at both lengths. Runs in `results/exploratory/doubling_c08/`,
+  script `experiments/scripts/check_doubling_c08.py`. It uses no final training seed and no
+  evaluation episode, is not a registered test, and cannot change any verdict; whatever it
+  shows is reported, and labelled exploratory.
