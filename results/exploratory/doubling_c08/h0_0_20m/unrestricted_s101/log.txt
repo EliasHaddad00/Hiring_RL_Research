@@ -1,0 +1,1 @@
+unrestricted seed 101: 20000768 steps in 10060 s, last evaluation 3.6812
