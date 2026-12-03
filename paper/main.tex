@@ -459,15 +459,17 @@ where the estimates coincide, puts the noise of separate tuning at up to 0.024.
   \end{footnotesize}
 \end{table}
 
-\textbf{Convergence.} \Cref{fig:curves} shows the curves and \cref{tab:main} the scores. Under
-the registered $\pm 1\%$ rule (\cref{tab:plateau}) the pooled actor is flat at every stress
-setting. The unrestricted actor is still \emph{changing} at every full-problem setting: it
-gained 0.03 to 0.07 over the last fifth of its 10 million steps. The index-structured actor is
-changing at four of the six. The learning rate falls to zero over that stretch, which by itself
-could produce a late gain; but the pooled and the unrestricted actor share hyperparameters and
-length, and only one of them moves. The lengths had been fixed by a doubling test at the primary
-setting alone. We therefore do not claim that the index-structured and unrestricted agents had
-converged, and every verdict on them below is a verdict at the registered training length.
+\textbf{Convergence.} The convergence evidence is the learning curves: \cref{fig:curves} at the
+primary setting, and \cref{fig:curves_all} for every setting with all six logged quantities;
+\cref{tab:main} gives the scores. Under the registered $\pm 1\%$ rule (\cref{tab:plateau}) the
+pooled actor is flat at every stress setting, the unrestricted actor is \emph{changing} at every
+full-problem setting (0.8 to 2.9\% of its payoff over the last fifth of its 10 million steps)
+and the index-structured actor at four of the six (0.5 to 0.8\%). The learning rate falls to
+zero over that stretch, so this test is descriptive; a doubling test is the stronger evidence.
+The registered one used the starting hyperparameters at the primary setting alone; an
+exploratory one with the final configuration is in the supplement. We do not claim that the
+index-structured and unrestricted agents had converged: every verdict on them below is a
+verdict at the registered training length (3 and 10 million steps).
 
 \textbf{H2a (small instance) holds for the pooled and the unrestricted actor, not for the
 index-structured one.} Their exact payoffs are 99.25\% and 99.22\% of the optimum, intervals
@@ -498,12 +500,15 @@ $0.19$. Hyperparameters were tuned at $h_0 = 0.05$ only.
 (\emph{worse}), $-0.075$ at 0.02 (\emph{worse}), $-0.038$ at 0.05 and $-0.018$ at 0.10 (both
 \emph{equivalent}). H3 required equivalence at $h_0 = 0$. The difference does rise at every
 step, as the second half of H3 says, but not in the predicted sense: the unrestricted actor
-never leads, its deficit only shrinks. Nor can we separate the deficit from training length,
-since the unrestricted actor was changing most ($+0.073$ in the last fifth) exactly where the
-deficit is largest. Two exploratory contrasts sharpen this. The pooled actor, with the same
-hyperparameters and length, is above the unrestricted one by $0.19$ at $h_0 = 0$ and by $0.025$
-at $h_0 = 0.10$, so the deficit comes from the lack of weight sharing, not from anything the
-unrestricted network cannot represent. And pooled minus index-structured, the contrast that
+never leads, its deficit only shrinks. This is a result at the registered training length (10
+million steps): the unrestricted actor was changing most ($+0.073$ in the last fifth) exactly
+where the deficit is largest. Two exploratory contrasts sharpen this. The pooled actor, with the
+same hyperparameters and length, is above the unrestricted one by $0.19$ at $h_0 = 0$ and by
+$0.025$ at $h_0 = 0.10$: without weight sharing the unrestricted actor ends lower at this
+budget. We do not claim a limit on what its network can represent; but twice the budget, on
+tuning seeds, left it $0.18$ below the pooled actor at $h_0 = 0$ (from $0.22$) and $0.06$ below
+at $h_0 = 0.05$ (unchanged), so length alone does not explain the deficit (exploratory,
+supplement). And pooled minus index-structured, the contrast that
 isolates pool awareness, is $+0.086$ at $h_0 = 0$ (\emph{better}) and shrinks to $+0.032$,
 $+0.019$ and $+0.007$ (\emph{equivalent}) as poaching rises. We find no sign that departures
 make index structure costly; if anything it costs most when nobody leaves.
@@ -564,9 +569,9 @@ includes reward shaping and the end-day score that reads the pool.
 
 \textbf{What we tested.} (a) \emph{Discounting.} Episodes last about 200 decisions and most
 reward arrives late; a discount of 0.99 loses 0.19, the largest effect we measured
-(\cref{tab:ablations}). (b) \emph{Training length.} The unrestricted actor had not plateaued at
-any full-problem setting and the index-structured actor at four (\cref{tab:plateau}); the pooled
-actor had. (c) \emph{Weight sharing.} With identical hyperparameters and length, the pooled
+(\cref{tab:ablations}). (b) \emph{Training length.} At the registered lengths the unrestricted
+actor had not plateaued at any full-problem setting and the index-structured actor at four
+(\cref{tab:plateau}); the pooled actor had. (c) \emph{Weight sharing.} With identical hyperparameters and length, the pooled
 actor ends $0.025$ to $0.19$ above the unrestricted one (exploratory). On the small instance,
 where 10 million steps suffice, the two are level. (d) \emph{Reliability.} The
 index-structured actor fails H2a through three seeds. Priced exactly (\cref{tab:mistakes},
@@ -602,9 +607,12 @@ problem a well-built rule left little for reinforcement learning to add, and sym
 actor mattered more than either of our two ideas.
 
 \textbf{Limitations.} The results are for one simulator. Verdicts on the index-structured and
-unrestricted actors hold at the registered training lengths, at which those actors had not
-plateaued outside the small instance; hyperparameters were tuned at one setting; ablations have
-three seeds. The quality slope, the exponential forms and the interview cost are not calibrated.
+unrestricted actors hold at the registered training lengths (3 and 10 million steps), at which
+those actors had not plateaued outside the small instance. The unrestricted actor was still
+improving at the end of its budget, so its scores are a lower bound on what the architecture
+reaches; in an exploratory test twice the budget added $0.04$ at $h_0 = 0$ (95\% interval
+$-0.02$ to $+0.11$) and nothing at $h_0 = 0.05$. Hyperparameters were tuned at one setting;
+ablations have three seeds. The quality slope, the exponential forms and the interview cost are not calibrated.
 The exact optimum is known only on a small instance, and the upper bound is loose, so the
 distance to the bound overstates what is left to gain. The calibrated scenario matches published
 offer-acceptance rates (79\% realised under the best rule on the tuning episodes, against a
@@ -698,16 +706,35 @@ steps stand. For the final runs a curve is called flat only if the 95\% interval
 over the last fifth of training lies inside $\pm 1\%$ of the final payoff, measured as the final
 model minus the model saved at 80\% of training on the same episodes; otherwise it is reported
 as inconclusive (interval contains zero) or changing. \Cref{tab:plateau} gives the outcome for
-the final runs. The doubling tests were run at the primary setting only, so at the other
-settings this table is the only convergence evidence, and it does not show a plateau for the
-unrestricted actor anywhere on the full problem. With sampled instead of greedy actions every
+the final runs, with the change in percent of the final payoff: the labels are not ordered by
+size, since a label depends on the width of the interval too. The learning rate falls linearly
+to zero, so the last fifth of training carries about 4\% of the summed step size; this test is
+therefore descriptive, and a doubling test, where both models are at the end of their own
+schedule, is the stronger evidence. The registered doubling tests used the starting
+hyperparameters (width 64, learning rate $3 \times 10^{-4}$, discount 0.999) at the primary
+setting only, not the final configuration (width 256, learning rate $2.3 \times 10^{-4}$,
+discount 1). After scoring we therefore repeated the test with the final configuration for the
+unrestricted and the pooled actor, at $h_0 = 0$ and $h_0 = 0.05$. This test is exploratory: it
+was written down before it ran but after the verdicts, uses tuning seeds 101 to 103 and the
+development episodes, and changes no verdict. From 10 to 20 million steps the unrestricted
+actor gains $+0.041$ at $h_0 = 0$ (95\% interval $-0.018$ to $+0.114$, 1.1\% of the payoff,
+inconclusive; one seed of three carries the gain) and $+0.000$ at $h_0 = 0.05$ ($-0.018$ to
+$+0.019$, flat); the pooled actor gains $+0.009$ and $+0.003$ (both flat). Unrestricted minus
+pooled is $-0.216$ at 10 million steps and $-0.183$ at 20 million at $h_0 = 0$ (change $+0.033$,
+$-0.031$ to $+0.104$), and $-0.061$ and $-0.064$ at $h_0 = 0.05$ (change $-0.002$, $-0.034$ to
+$+0.029$). Twice the budget does not close the gap. The 80\% test on these 20-million-step runs still
+reports the unrestricted actor as changing at $h_0 = 0.05$ ($+0.060$ over the last fifth), where
+doubling gains nothing: a late rise under this schedule does not show that more steps would
+help. With sampled instead of greedy actions every
 actor scores 0.005 to 0.024 lower at every full-problem setting.
 
 \begin{table}[h]
   \caption{Plateau test of the final runs: change in payoff over the last fifth of training
-    (interquartile mean over 15 seeds, 4{,}000 development episodes) and the registered verdict.
-    F: flat, the 95\% interval lies inside $\pm 1\%$ of the final payoff; I: inconclusive; C:
-    changing, the interval reaches outside the band and excludes zero.}
+    (interquartile mean over 15 seeds, 4{,}000 development episodes), the same change in percent
+    of the final payoff, and the registered verdict. F: flat, the 95\% interval lies inside
+    $\pm 1\%$ of the final payoff; I: inconclusive; C: changing, the interval reaches outside the
+    band and excludes zero. $\dagger$: borderline, the upper limit of the interval is 0.0339
+    against a band of 0.0337.}
   \label{tab:plateau}
   \centering
   \begin{small}
@@ -715,14 +742,14 @@ actor scores 0.005 to 0.024 lower at every full-problem setting.
       \toprule
       Setting & Index-structured & Unrestricted & Pooled \\
       \midrule
-      Small instance & $+0.002$ I & $+0.002$ F & $+0.001$ F \\
-      No pressure & $+0.027$ C & $+0.048$ C & $-0.005$ F \\
-      $h_0 = 0$ & $+0.016$ I & $+0.073$ C & $+0.018$ F \\
-      $h_0 = 0.02$ & $+0.019$ C & $+0.041$ C & $+0.006$ F \\
-      $h_0 = 0.05$ & $+0.029$ C & $+0.036$ C & $+0.005$ F \\
-      $h_0 = 0.05$, naive estimate & $+0.006$ F & $+0.028$ C & $+0.005$ F \\
-      $h_0 = 0.10$ & $+0.017$ C & $+0.033$ C & $+0.004$ F \\
-      Calibrated & $+0.018$ I & $+0.065$ C & $+0.015$ I \\
+      Small instance & $+0.002$ (0.2\%) I & $+0.002$ (0.3\%) F & $+0.001$ (0.2\%) F \\
+      No pressure & $+0.027$ (0.7\%) C & $+0.048$ (1.2\%) C & $-0.005$ ($-0.1$\%) F \\
+      $h_0 = 0$ & $+0.016$ (0.4\%) I & $+0.073$ (2.0\%) C & $+0.018$ (0.5\%) F \\
+      $h_0 = 0.02$ & $+0.019$ (0.5\%) C & $+0.041$ (1.1\%) C & $+0.006$ (0.2\%) F \\
+      $h_0 = 0.05$ & $+0.029$ (0.8\%) C & $+0.036$ (1.0\%) C & $+0.005$ (0.1\%) F \\
+      $h_0 = 0.05$, naive estimate & $+0.006$ (0.2\%) F & $+0.028$ (0.8\%) C & $+0.005$ (0.2\%) F \\
+      $h_0 = 0.10$ & $+0.017$ (0.5\%) C$^\dagger$ & $+0.033$ (1.0\%) C & $+0.004$ (0.1\%) F \\
+      Calibrated & $+0.018$ (0.8\%) I & $+0.065$ (2.9\%) C & $+0.015$ (0.6\%) I \\
       \bottomrule
     \end{tabular}
   \end{small}
