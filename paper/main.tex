@@ -608,10 +608,10 @@ actor mattered more than either of our two ideas.
 
 \textbf{Limitations.} The results are for one simulator. Verdicts on the index-structured and
 unrestricted actors hold at the registered training lengths (3 and 10 million steps), at which
-those actors had not plateaued outside the small instance. The unrestricted actor was still
-improving at the end of its budget, so its scores are a lower bound on what the architecture
-reaches; in an exploratory test twice the budget added $0.04$ at $h_0 = 0$ (95\% interval
-$-0.02$ to $+0.11$) and nothing at $h_0 = 0.05$. Hyperparameters were tuned at one setting;
+those actors had not plateaued outside the small instance. The registered test shows a late
+rise for the unrestricted actor; in an exploratory test twice the budget added nothing at
+$h_0 = 0.05$ and $0.04$ at $h_0 = 0$ (95\% interval $-0.02$ to $+0.11$), so a modest gain from
+longer training at $h_0 = 0$ cannot be ruled out. Hyperparameters were tuned at one setting;
 ablations have three seeds. The quality slope, the exponential forms and the interview cost are not calibrated.
 The exact optimum is known only on a small instance, and the upper bound is loose, so the
 distance to the bound overstates what is left to gain. The calibrated scenario matches published
