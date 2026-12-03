@@ -1,0 +1,22 @@
+batch A 20M start Wed 12/02/2026  0:40:46.20
+unrestricted seed 101: done
+unrestricted seed 102: done
+unrestricted seed 103: done
+pooled seed 103: done
+pooled seed 102: done
+pooled seed 101: done
+batch A 10M start Wed 12/02/2026  9:40:15.62
+unrestricted seed 102: done
+unrestricted seed 103: done
+unrestricted seed 101: done
+pooled seed 101: done
+pooled seed 103: done
+pooled seed 102: done
+batch B 20M start Wed 12/02/2026 14:08:57.86
+unrestricted seed 103: done
+unrestricted seed 101: done
+unrestricted seed 102: done
+pooled seed 101: done
+pooled seed 103: done
+pooled seed 102: done
+all done Wed 12/02/2026 23:09:01.87
