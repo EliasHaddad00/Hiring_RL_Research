@@ -514,7 +514,7 @@ because each reverses something written here earlier.
     rise in every one of these blocks. Flat on the small instance (+0.002, 0.3%).
   - Index-structured actor: "changing" at no pressure +0.027 (0.7%), h0 = 0.02 +0.019 (0.5%),
     h0 = 0.05 +0.029 (0.8%) and h0 = 0.10 +0.017 (0.5%); "inconclusive" at h0 = 0 +0.016 (0.4%),
-    calibrated +0.018 (0.8%) and the small instance +0.002 (0.3%); flat at h0 = 0.05 with the
+    calibrated +0.018 (0.8%) and the small instance +0.002 (0.2%); flat at h0 = 0.05 with the
     naive estimate +0.006 (0.2%).
   - Pooled actor: flat everywhere (-0.005 to +0.018, at most 0.5%) except calibrated, which is
     "inconclusive" (+0.015, 0.6%).
@@ -551,3 +551,20 @@ because each reverses something written here earlier.
   script `experiments/scripts/check_doubling_c08.py`. It uses no final training seed and no
   evaluation episode, is not a registered test, and cannot change any verdict; whatever it
   shows is reported, and labelled exploratory.
+
+  *Result of the follow-up (added Dec 3, 2026, after the runs; exploratory).* All 18 runs finished
+  (`results/exploratory/doubling_c08.txt`). From 10 to 20 million steps the unrestricted actor
+  gains +0.041 at h0 = 0 (95% interval -0.018 to +0.114, 1.1% of the payoff, "inconclusive"; one
+  seed of three, seed 102, carries the gain) and +0.000 at h0 = 0.05 (-0.018 to +0.019, "flat").
+  The pooled actor gains +0.009 and +0.003 (both "flat"). Unrestricted minus pooled is -0.216 at
+  10 million steps and -0.183 at 20 million at h0 = 0 (change +0.033, -0.031 to +0.104), and
+  -0.061 and -0.064 at h0 = 0.05 (change -0.002, -0.034 to +0.029). The 80%-model test on the
+  20-million-step runs still labels the unrestricted actor "changing" at h0 = 0.05 (+0.060 over
+  the last fifth) although doubling gains nothing there, and its models at 16 million steps
+  (3.44 to 3.48) score below the finished 10-million-step runs (3.52): the late rise mostly
+  reflects the learning rate falling to zero, not learning that a longer run would continue.
+  Reading: at h0 = 0.05 the unrestricted actor's payoff does not depend on doubling the budget;
+  at h0 = 0 three seeds cannot rule out a modest gain, including one large enough to matter for
+  H3 at that setting. No verdict changes. Correction made with this entry: the index-structured
+  actor's change on the small instance is 0.2% of the payoff (0.25%), not 0.3% as first written
+  above.
