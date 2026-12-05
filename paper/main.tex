@@ -2,8 +2,8 @@
 % contribution statement (context/Final Project - 2026.pdf).
 % State on Dec 5, 2026 (all runs scored, verdicts in results/final/verdicts.txt):
 %   All sections are written. The body was cut in two passes (Dec 4 and 5) and now ends on
-%   page 5, about three lines above the bottom; the references start on page 6. Any added
-%   sentence must be paid for with a removed one (pull request "paper-five-page-cut-2").
+%   page 5, about three lines above the bottom; the references start below it on page 5. Any added
+%   sentence must be paid for with a removed one (pull requests "paper-five-page-cut-2", "paper-wording-fixes").
 %   What was cut from the verdict paragraphs is in the supplement, "Detail behind the verdicts".
 %   Numbers called exploratory come from results/final/exploratory.txt and
 %   results/exploratory/doubling_c08.txt (not registered).
@@ -367,7 +367,7 @@ $+0.013$ ($-0.007$ to $+0.032$, pooled) and $-0.044$ ($-0.067$ to $-0.024$,
 unrestricted) at the Bonferroni level of 98.33\%, all inside the margin of $0.071$:
 \emph{equivalent}, the planned outcome. No actor beats the rule, and ``at least as
 good'' holds only as equivalence: the unrestricted actor is below the rule with
-every seed ($t$-tests against the rule's score, episodes fixed: adjusted
+every seed ($t$-tests against the rule's score, episodes fixed: Bonferroni-adjusted
 $p = 0.52$, $10^{-4}$ and below $10^{-4}$).
 
 \textbf{H3 does not hold.} Unrestricted minus index-structured is $-0.107$ at $h_0 = 0$
@@ -431,7 +431,7 @@ Episodes last about 200 decisions and most
 reward arrives late; the discount of 0.99 has the largest effect we measured. (b) \emph{Training
 length.} At the registered lengths the plateau test
 still reported change, but twice the budget
-did not close the unrestricted actor's gap (H3). (c) \emph{Weight sharing.}
+did not close the unrestricted actor's gap (exploratory, H3). (c) \emph{Weight sharing.}
 That gap is to the pooled actor, which has the same hyperparameters and length (exploratory);
 on the small instance,
 where 10 million steps suffice, the two are level. (d) \emph{Reliability.} The
