@@ -84,7 +84,7 @@ def main():
     root, out, stand_in = setup(__doc__)
     mark = "STAND-IN, NOT RESULTS. " if stand_in else ""
 
-    fig, axes = plt.subplots(1, 4, figsize=(7.0, 1.75))
+    fig, axes = plt.subplots(1, 4, figsize=(7.0, 1.60))
     counts = draw(axes, root, "h0_0.05_survival", PANELS[:4])
     ref = references(root, "h0_0.05_survival")
     axes[0].text(0.98, ref["top"], "upper bound", ha="right", va="bottom", fontsize=5.5, transform=axes[0].get_yaxis_transform())

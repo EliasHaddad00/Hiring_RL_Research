@@ -9,11 +9,11 @@ Status: gates G1 (simulator trusted) and G2 (yardsticks built, first agents trai
 pre-registration tagged, all 360 main final runs trained). Every run and rule is scored on the evaluation
 episodes and the decision rule is applied (`results/final/verdicts.txt`); the paper's results section is drafted from them.
 
-## Where the project stands (Dec 4, 2026)
+## Where the project stands (Dec 5, 2026)
 
 Working towards gate G4 (Dec 9): every run evaluated, every decision rule applied, figures regenerate with one command.
 All training is finished: the 360 main runs (Nov 28) and the 30 ablation runs (Nov 30). The code freeze has ended.
-Scoring on the evaluation episodes and the verdicts are done (Dec 1). The paper's results are drafted (Dec 1). The cut of the body to 5 pages is in review (Dec 4, pull request `paper-five-page-cut`): steps A to I of the cut list bring the body from 7.3 to 6.7 pages, still about 1.7 pages over; the next cuts are the owner's decision.
+Scoring on the evaluation episodes and the verdicts are done (Dec 1). The paper's results are drafted (Dec 1). The body of the paper is cut to the 5-page limit, in review (Dec 5, pull request `paper-five-page-cut-2`): 7.3 pages before, 6.7 after the first pass (Dec 4, merged), 4.9 after the second; the references start on page 5. Slack is about six lines, so any added sentence must be paid for with a removed one.
 Plateau follow-up (Dec 3, exploratory, changes no verdict): the doubling test repeated with the frozen configuration 8 on tuning seeds. From 10 to 20 million steps the unrestricted actor gains +0.041 (-0.018 to +0.114, inconclusive) at h0 = 0 and +0.000 (flat) at h0 = 0.05, and stays 0.18 and 0.06 below the pooled actor (`results/exploratory/doubling_c08.txt`; `PREREGISTRATION.md`, "Notes recorded after scoring").
 Read `CLAUDE.md` first (binding rules), then `PREREGISTRATION.md` and `results/g2/README.md` (index of every result file).
 
@@ -34,7 +34,7 @@ Read `CLAUDE.md` first (binding rules), then `PREREGISTRATION.md` and `results/g
 | Scoring (gate G4) | Done. The evaluation pool was opened once, on the owner's word (Nov 30): 1,777 items (390 runs, every tuned rule) on the 10,000 evaluation episodes, one pass, no failure, nothing rescored. Scoring took 19 hours (09:34 Nov 30 to 04:28 Dec 1) against the 6.5 hour estimate (the owner's figure; the estimate given at the launch was 15 to 26 hours) | `results/final/score_log.txt` |
 | Verdicts | Done Dec 1 with `apply_decision_rule.py`, as registered, no file changed. H1a holds; H1b does not hold; H2a holds for the pooled and unrestricted actors, not for the index actor; H2b holds for all three actors (equivalent to the best rule); H3 does not hold; H4a holds; H4b does not hold (payoffs equivalent, no gain in speed) | `results/final/verdicts.txt`, `verdicts.json` |
 | Tables and figures | Regenerated Dec 1 from the evaluation scores (`make_figures.py`) | `paper/tables/`, `paper/figures/` |
-| Paper results | Drafted Dec 1 from the verdicts; plateau wording and the exploratory doubling test added Dec 3. Cut in review (Dec 4): body 6.7 pages after steps A to I (7.3 before), still over the 5-page limit; options for the remaining 1.7 pages are in the pull request `paper-five-page-cut` | `paper/main.tex` |
+| Paper results | Drafted Dec 1 from the verdicts; plateau wording and the exploratory doubling test added Dec 3. Body cut to the limit in two passes (Dec 4 and 5): it ends 4.9 pages in; second pass in review (pull request `paper-five-page-cut-2`). What left the verdict paragraphs is in the supplement, "Detail behind the verdicts" | `paper/main.tex` |
 | Exploratory doubling test of configuration 8 | Done Dec 3 (18 runs, tuning seeds 101 to 103, development episodes; not a registered test) | `results/exploratory/doubling_c08.txt`, `experiments/scripts/check_doubling_c08.py` |
 
 Rule tuning was corrected on Nov 20: each threshold family is also scored at the best vector of every
