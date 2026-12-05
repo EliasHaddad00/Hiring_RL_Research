@@ -282,22 +282,11 @@ agents are scored on this instance.
 
 \textbf{Upper bound on the full problem.} Two constraints tie candidates together: at most $m$
 hires, and at most $K$ interviews per day. Following the Lagrangian relaxation of
-\citet{brown2020}, we charge a price $z \ge 0$ per hire and $\ell \ge 0$ per interview and drop
-both constraints. Their multipliers may vary with time; ours are constant, which keeps the bound
-valid but can make it looser. Every policy of the
-real problem earns at least as much in the priced problem, which splits into independent
-one-candidate problems, so the optimal payoff $V^\star$ satisfies
-\begin{equation}
-  V^\star \le \min_{z,\ell \ge 0} \Bigl[ m z + \ell K (T{-}1) + \lambda \textstyle\sum_{t=1}^{T} F_t(z, \ell) \Bigr],
-  \label{eq:bound}
-\end{equation}
-where $F_t(z, \ell)$ is the optimal value of one candidate arriving on day $t$ who yields
-$q - z$ if hired and pays $c + \ell$ per interview. Each $F_t$ is a small dynamic program on
-$(\mu_n, n, d)$ under the survival-aware posterior. The relaxation also drops the
-offer-then-interview order and the $N$-candidate view; each of these can only raise the bound.
-Two successive refinements of the numerical grid lower the bound by at most $0.005$ at the
-stress settings and $0.006$ in the calibrated scenario.
-
+\citet{brown2020}, we charge a price per hire and a price per interview and drop both
+constraints. Every policy of the real problem earns at least as much in the priced problem,
+which splits into independent one-candidate problems; its optimal value, minimised over the two
+prices, is therefore a valid upper bound on the optimal payoff (formula and one-candidate
+problem in the supplement).
 The bound may be far from tight. On the small instance, where the optimum is known exactly, the
 bound is 0.862 against an optimum of 0.633, that is 36\% above it. The distance between the best
 policy and the bound on the full problem may therefore be mostly slack in the bound rather than
@@ -805,6 +794,21 @@ zero, value coefficient 0.5 and gradient clipping at 0.5.
     \end{tabular}
   \end{small}
 \end{table}
+
+\textbf{Formula of the upper bound.} With a price $z \ge 0$ per hire and $\ell \ge 0$ per
+interview in place of the two constraints (at most $m$ hires, at most $K$ interviews per day),
+the optimal payoff $V^\star$ satisfies
+\begin{equation}
+  V^\star \le \min_{z,\ell \ge 0} \Bigl[ m z + \ell K (T{-}1) + \lambda \textstyle\sum_{t=1}^{T} F_t(z, \ell) \Bigr],
+  \label{eq:bound}
+\end{equation}
+where $F_t(z, \ell)$ is the optimal value of one candidate arriving on day $t$ who yields
+$q - z$ if hired and pays $c + \ell$ per interview. Each $F_t$ is a small dynamic program on
+$(\mu_n, n, d)$ under the survival-aware posterior. The multipliers of \citet{brown2020} may
+vary with time; ours are constant, which keeps the bound valid but can make it looser. The
+relaxation also drops the offer-then-interview order and the $N$-candidate view; each of these
+can only raise the bound. Two successive refinements of the numerical grid lower the bound by at
+most $0.005$ at the stress settings and $0.006$ in the calibrated scenario.
 
 \textbf{One-candidate problem behind the bound.} State: naive mean $\mu_n$ (on a grid of 181
 points with linear interpolation), interviews seen $n$, days waited $d$, days remaining. Actions:
