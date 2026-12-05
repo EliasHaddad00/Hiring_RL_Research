@@ -1,9 +1,10 @@
 % ELEN E6885 final project. ICML 2026 format, at most 5 pages excluding references and the
 % contribution statement (context/Final Project - 2026.pdf).
-% State on Dec 4, 2026 (all runs scored, verdicts in results/final/verdicts.txt):
-%   All sections are written. The body was cut on Dec 4 (steps A to I of the cut list in
-%   notes/verdict_review_dec1.md): it now ends about 6.7 pages in and is STILL OVER the 5-page
-%   limit; the next cuts are the owner's decision (see the pull request "paper-five-page-cut").
+% State on Dec 5, 2026 (all runs scored, verdicts in results/final/verdicts.txt):
+%   All sections are written. The body was cut in two passes (Dec 4 and 5) and now ends on
+%   page 5, about three lines above the bottom; the references start on page 6. Any added
+%   sentence must be paid for with a removed one (pull request "paper-five-page-cut-2").
+%   What was cut from the verdict paragraphs is in the supplement, "Detail behind the verdicts".
 %   Numbers called exploratory come from results/final/exploratory.txt and
 %   results/exploratory/doubling_c08.txt (not registered).
 %   Owner items: author name and email, the \pending tag in "Reproducibility", the \pending
@@ -71,7 +72,7 @@
   reliably for two actors of three, and tie the best rule at the primary setting; none beats it.
   At the registered training lengths the unrestricted actor never leads the index-structured
   one. The corrected estimate helps a fixed rule but not an agent that observes the days
-  waited. Three of seven hypotheses hold, one holds for two actors of three, and three do not.
+  waited. Three of seven hypotheses hold, one for two actors of three, and three do not.
 \end{abstract}
 
 % ---------------------------------------------------------------------------------------------
@@ -149,8 +150,8 @@ accepted hires minus the interview costs; the episode ends when all roles are fi
 day $T$.
 
 \textbf{Timing and interface.} Each day runs in a fixed order: yesterday's interview results,
-arrivals, offers one at a time, interviews (at most $K$ per day and three per candidate), then
-poaching overnight; a result thus arrives one night of poaching later and with a lower
+arrivals, offers one at a time, interviews (at most $K$ per day and three per candidate),
+poaching overnight; a result thus arrives one night of poaching later and with lower
 acceptance probability. The policy makes one masked choice at a
 time: interview or offer to one of the $N = 10$ shown candidates (those with the
 highest estimates), or end the day. Rules and agents share this view.
@@ -164,9 +165,9 @@ statistics~\citep{shrm2025,gem2025,ashby2024,cronofy2024,sackett2023} (\cref{tab
 supplement).
 
 \textbf{Small instance.} With one role, twelve days, at most two candidates in the pool and
-scores reported in three bins (full specification in the supplement), the belief state is
+scores reported in three bins (specification in the supplement), the belief state is
 finite and dynamic programming gives the optimal policy: a known-answer
-test for every learned agent.
+test for every agent.
 
 % ---------------------------------------------------------------------------------------------
 \section{Approach}
@@ -211,19 +212,19 @@ probable valid action (greedy); the reward is the unshaped payoff.
 
 \textbf{Yardstick 1: rules.}\label{sec:yardsticks}
 Four nested families of threshold rules act on a
-quality estimate: a \emph{static bar}; a \emph{falling bar} that
+quality estimate, naive or survival-aware: a \emph{static bar}; a \emph{falling bar} that
 decreases with time and with the number of open roles; a \emph{one-interview} rule that
 interviews candidates above a lower bar and offers after the result; and a rule with \emph{up to
 two interviews}. The \emph{price-directed} rule is an index policy in the sense of
-\citet{brown2020}, with one difference of ours: at every decision it recomputes the price of a
+\citet{brown2020}, with one difference: at every decision it recomputes the price of a
 hire that the relaxation below would charge in the current state, and lets each candidate take
 its best action at that price (tuned: a multiplier on that price and a
-price per interview). Every rule exists with either estimate.
+price per interview).
 
-\textbf{Yardstick 2: exact optimum.} On the small instance, backward induction over the day and
-the pool gives the optimal expected payoff, $0.6333$, and, with a
-trained agent's greedy action in place of the maximum, that agent's expected payoff
-exactly, with no sampling.
+\textbf{Yardstick 2: exact optimum.} On the small instance, backward induction over day and
+pool gives the optimal expected payoff, $0.6333$, and, with an
+agent's greedy action in place of the maximum, that agent's exact payoff,
+without sampling.
 
 \textbf{Yardstick 3: upper bound.} Two constraints tie candidates together: at most $m$
 hires, and at most $K$ interviews per day. Following the Lagrangian relaxation of
@@ -308,14 +309,14 @@ the stricter readings before scoring. Because the bound is
 loose, the shortfall is an upper limit on what any policy could add.
 
 \textbf{H4a holds.}\label{sec:h4a} With the estimate swapped inside the best rule and its
-parameters kept (the registered test), the survival-aware estimate adds $0.064$ (95\%
+parameters kept (registered test), the survival-aware estimate adds $0.064$ (95\%
 interval $0.047$ to $0.079$) at $h_0 = 0.05$ and $0.079$ ($0.061$ to $0.097$) at $h_0 = 0.10$,
 and changes the decision on 0.87\% and 1.52\% of candidate-days: \emph{better} at both.
-But \emph{better} means only an interval
+\emph{Better} means only an interval
 above zero and not wholly inside the margin; at $h_0 = 0.05$ the gain, 1.8\% of the
-payoff, is inside it. The
-gain also shrinks when the naive version is tuned separately (exploratory): to $+0.011$
-($-0.006$ to $+0.029$) and $+0.048$ ($+0.036$ to $+0.060$),
+payoff, is inside it. The gain
+shrinks when the naive version is tuned separately (exploratory): to $+0.011$
+($-0.006$ to $+0.029$) and $+0.048$ ($+0.036$ to $+0.060$) respectively,
 which the rule would call \emph{equivalent}; retuning the price multiplier absorbs much
 of the bias (\cref{tab:belief}, supplement).
 
@@ -354,11 +355,10 @@ We claim no convergence for the index-structured and unrestricted agents: every 
 on them holds at the registered training length (3 and 10 million steps).
 
 \textbf{H2a holds for the pooled and the unrestricted actor, not for the index-structured
-one.} On the small instance the first two reach 99.25\% and 99.22\% of the optimum. For the
+one.} The first two reach 99.25\% and 99.22\% of the optimum. For the
 index-structured actor the difference from the optimum is $-0.0078$
-with interval $-0.0138$ to $-0.0062$, which crosses the margin of $0.0127$: \emph{worse}. Twelve
-of its seeds reach 98.2 to 99.4\% of the optimum and three only 95.4 to 96.3\%: a failure of
-reliability across seeds.
+with interval $-0.0138$ to $-0.0062$, crossing the margin of $0.0127$: \emph{worse}. Twelve
+seeds reach 98.2 to 99.4\% and three only 95.4 to 96.3\%: a reliability failure across seeds.
 
 \textbf{H2b holds for all three actors, as a tie.} Against the price-directed
 rule ($3.564$) at the primary setting the differences are $-0.006$ ($-0.025$ to $+0.016$,
@@ -375,17 +375,18 @@ $p = 0.52$, $10^{-4}$ and below $10^{-4}$).
 \emph{equivalent}). H3 required equivalence at $h_0 = 0$, and although the difference rises at
 every step, the unrestricted actor
 never leads: its deficit only shrinks. This is a result at the registered training length (10
-million steps), where the plateau test reported the largest change ($+0.073$ in the last fifth)
-at the largest deficit. Exploratory contrasts sharpen it. The pooled actor,
+million steps): the plateau test reported its largest change ($+0.073$ in the last fifth)
+where the deficit is largest. Exploratory: the pooled actor,
 with the same hyperparameters and length, is above the unrestricted one by $0.19$ at $h_0 = 0$
 and $0.025$ at $h_0 = 0.10$, and in a doubling test with
-the final configuration (tuning seeds) twice the budget added nothing at $h_0 = 0.05$ and $0.04$
-at $h_0 = 0$ (95\% interval $-0.02$ to $+0.11$) without closing that gap.
+the final configuration (tuning seeds) twice the budget added nothing to the unrestricted
+actor at $h_0 = 0.05$ and $0.04$
+at $h_0 = 0$ (95\% interval $-0.02$ to $+0.11$), without closing that gap.
 Length alone does not explain the deficit, though a modest gain from longer training at
-$h_0 = 0$ cannot be ruled out; we claim no limit on what its network can represent.
+$h_0 = 0$ cannot be ruled out; we claim no limit on what the unrestricted network can represent.
 Pooled minus index-structured, which
-isolates pool awareness, is $+0.086$ at $h_0 = 0$ (\emph{better}) and \emph{equivalent} at the
-higher levels: no sign that departures
+isolates pool awareness, is $+0.086$ at $h_0 = 0$ (\emph{better}) and \emph{equivalent} at
+higher $h_0$: no sign that departures
 make index structure costly; if anything it costs most when nobody leaves.
 
 \textbf{H4b does not hold.} Its payoff half is met: naive minus survival-aware is $-0.007$,
@@ -415,9 +416,9 @@ In \cref{tab:ablations} one change matters: a discount of
 range contains zero; three seeds cannot rank them or show any of them harmless.
 
 \begin{table}[t]
-  \caption{Where agents differ from the reference in the same state, mean over seeds. Left:
-    against the best rule (itself not optimal), primary setting, per 100 episodes. Right: small
-    instance, exact cost of each type of mistake.}
+  \caption{Where agents differ from the reference in the same state (mean over seeds). Left:
+    against the best rule, itself not optimal, primary setting, per 100 episodes. Right: small
+    instance, exact cost per mistake type.}
   \label{tab:mistakes}
   \centering
   \begin{footnotesize}
@@ -448,8 +449,8 @@ $0.19$.
 
 \textbf{What the agents do differently.} Against the best rule at the primary setting
 (\cref{tab:mistakes}, left) an agent interviews where the rule would not about twice per
-episode, offers earlier about once per episode, and almost never picks a different candidate.
-This costs the pooled and the index-structured actor nothing measurable in payoff.
+episode, offers earlier about once, and almost never picks a different candidate,
+at no measurable cost for the pooled and index-structured actors.
 
 \textbf{Conjecture, not tested.} Pool awareness may help most at $h_0 = 0$ because pools grow
 largest when nobody leaves, so that more candidates compete for the three interview slots. The
@@ -461,13 +462,14 @@ minibatch.
 \label{sec:conclusion}
 Three of seven hypotheses hold as registered (H1a, H2b, H4a), H2a holds for two actors of
 three, and H1b, H3 and H4b do not. Tuned rules come close to the optimum and to a
-loose bound, and PPO ties the best rule at the primary setting without beating it. Whether
-index structure is enough is not answered as posed: at
+loose bound. PPO comes within 2\% of the small-instance optimum, reliably for two actors, and
+ties the best rule at the primary setting without beating it. Whether
+index structure is enough is unanswered as posed: at
 the registered training lengths, where the plateau test still reported change, the unrestricted
 actor never leads the index-structured one. The survival correction helps a fixed rule but is
 not needed by an agent that observes the days waited. For this
 problem a well-built rule left little for reinforcement learning to add, and symmetry in the
-actor mattered more than either of our two ideas.
+actor mattered more than either idea.
 
 \textbf{Limitations.} The results are for one simulator, whose quality slope, exponential
 forms and interview cost are not calibrated. Verdicts on the index-structured and
@@ -690,6 +692,35 @@ wording of the decision rule allowed more than one reading were fixed on 25~Nove
 evaluation episodes still locked; where earlier numbers hinted at the outcome, the stricter
 reading was taken. (vi) A power cut interrupted six runs (pooled actor, $h_0 = 0.10$); they were
 deleted and trained again from the first step with the same seeds. No seed was dropped.
+
+\textbf{Detail behind the verdicts.} The body gives each verdict with its numbers; this
+paragraph holds what was cut from it for length. \emph{Rules.} Interviews are worth their cost
+when there is time: without pressure the interviewing rules gain about 0.5 over the rules that
+offer on the resume alone, while at $h_0 = 0.10$ the tuned one- and two-interview rules stop
+interviewing and coincide with the falling bar. Without pressure the two-interview rule, chosen
+on the tuning episodes, stays the comparator, although the price-directed rule is 0.02 above it
+on the evaluation episodes. \emph{H1a.} The best tuned rule has an expected payoff of $0.6101$,
+computed by the same backward pass as the optimum, $0.6333$. \emph{H1b.} The best rule earns
+92.2\% of the bound without pressure, 91.0, 89.6, 89.4 and 89.8\% at $h_0 = 0$, 0.02, 0.05 and
+0.10, and 88.5\% in the calibrated scenario (half-widths 0.6 to 1.2 points). \emph{H2a.} The
+mean over the index-structured actor's seeds, 98.3\%, would have passed the mark we used before
+the tag; the interval rule, chosen before scoring, is stricter. \emph{H2b.} The $t$-tests treat
+the episodes as fixed: on these episodes all 15 pooled seeds score above the rule, by $0.012$
+on average, a difference the interval, which also redraws episodes, does not separate from
+zero. \emph{H3.} In the exploratory doubling test the unrestricted actor stays $0.18$ below the
+pooled actor at $h_0 = 0$ (from $0.22$) and $0.06$ below at $h_0 = 0.05$ (unchanged); pooled
+minus index-structured is $+0.086$, $+0.032$, $+0.019$ and $+0.007$ at $h_0 = 0$, 0.02, 0.05
+and 0.10. \emph{H4a.} The threshold families cannot absorb the bias by retuning as well as the
+price-directed rule: separately tuned, they gain 0.02 to 0.10 at the primary setting and up to
+0.19 in the calibrated scenario, where signals are noisier; at $h_0 = 0$, where the estimates
+coincide, the noise of separate tuning is up to 0.024 (\cref{tab:belief}). \emph{H4b.} Median
+steps to 95\% of the final payoff are 600{,}000 against 450{,}000, 900{,}000 against
+1{,}050{,}000, and 1.5 million for both (survival-aware against naive; index-structured, pooled,
+unrestricted). \emph{Tuning.} The five finalists at full length lie within 0.02 to 0.09 of each
+other. \emph{Decision rule.} The bootstrap redraws seeds and episodes; Welch's test is reported
+alongside, with a multiplicity correction over the primary comparisons. A third set of episodes
+serves tests and learning curves only and is never reported as a result. Every run logs payoff,
+policy loss, value loss, entropy, approximate KL divergence and clip fraction.
 
 \textbf{Hyperparameters.} \Cref{tab:hyper} lists the frozen configuration of each actor and the
 search ranges. All runs use 8 environments in one process, a learning rate that falls linearly to
