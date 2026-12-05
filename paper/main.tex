@@ -151,42 +151,40 @@ show that index policies can fail, or to observe that survival biases a quality 
 
 \textbf{The task.} A firm must fill $m$ roles within $T$ days. Each day a Poisson number of
 candidates arrives, with mean $\lambda$. Candidate $i$ has a hidden quality
-$q_i \sim \mathcal{N}(0,1)$ that is never observed. On arrival the firm sees a noisy resume
-score $q_i + \sigma_R \varepsilon$. An interview costs $c$ and returns another noisy score
-$q_i + \sigma_I \varepsilon'$. The firm may make an offer to any candidate in its pool. An offer
-made after the candidate has waited $d$ days is accepted with probability
-$a_0 e^{-\beta d}$; a candidate who declines leaves. Each night every waiting candidate is hired
-elsewhere (``poached'') with probability
+$q_i \sim \mathcal{N}(0,1)$; the firm sees a noisy resume score $q_i + \sigma_R \varepsilon$ on
+arrival, and an interview costs $c$ and returns another noisy score
+$q_i + \sigma_I \varepsilon'$. An offer made after the candidate has waited $d$ days is accepted
+with probability $a_0 e^{-\beta d}$; a candidate who declines leaves. Each night every waiting
+candidate is hired elsewhere (``poached'') with probability
 \begin{equation}
   h(q_i) = \min\bigl(1,\; h_0 e^{\kappa q_i}\bigr), \qquad \kappa > 0,
   \label{eq:hazard}
 \end{equation}
 so stronger candidates leave sooner. The payoff of an episode is the total quality of the
-accepted hires minus the interview costs, and the firm maximises its expectation. The episode ends
-when all roles are filled or after day $T$.
+accepted hires minus the interview costs; the episode ends when all roles are filled or after
+day $T$.
 
 \textbf{Timing and interface.} Each day runs in a fixed order: yesterday's interview results,
 arrivals, offers one at a time, interviews (at most $K$ per day and three per candidate), then
 poaching overnight. An interview result therefore arrives after one more night of poaching and
 with a lower acceptance probability, which makes the task a race. The policy makes one masked
 choice at a time, to interview or make an offer to one of the $N = 10$ shown candidates (those
-with the highest estimates) or to end the day, through a view that rules and learned agents
-share (details in the supplement).
+with the highest estimates) or to end the day; rules and learned agents share this view.
 
 \textbf{Two parameter sets.} The \emph{stress} scenario, our main test bed, has $T = 60$,
 $m = 3$ and $K = 3$, at five pressure levels: none ($h_0 = 0$, $\beta = 0$) and
 $h_0 \in \{0, 0.02, 0.05, 0.10\}$ with $\beta = 0.03$; $h_0 = 0.05$ is the \emph{primary
-setting}. Its pressure is harsher than hiring benchmarks support. The \emph{calibrated} scenario
-moves five values toward published recruiting
-statistics~\citep{shrm2025,gem2025,ashby2024,cronofy2024,sackett2023}; \cref{tab:scenarios} in
-the supplement lists every value of both sets.
+setting}, and its pressure is harsher than hiring benchmarks support. The \emph{calibrated}
+scenario moves five values toward published recruiting
+statistics~\citep{shrm2025,gem2025,ashby2024,cronofy2024,sackett2023} (\cref{tab:scenarios},
+supplement).
 
 \textbf{A small instance that can be solved exactly.} With one role, twelve days, at most one
 arrival per day (probability 0.6), one interview per day, at most two interviews per candidate,
 at most two candidates in the pool (a third arrival drops the one with the lowest estimate) and
 scores reported in three bins, the belief state is finite and the optimal policy follows from
-dynamic programming (\cref{sec:yardsticks}). The same simulator class runs this instance, so it
-is a known-answer test for every learned agent.
+dynamic programming. The same simulator class runs this instance, so it is a known-answer test
+for every learned agent.
 
 % ---------------------------------------------------------------------------------------------
 \section{Approach}
