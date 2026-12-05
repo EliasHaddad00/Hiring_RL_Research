@@ -26,6 +26,11 @@
 
 % Course report, not a blind submission: the [accepted] option shows the author block.
 \usepackage[accepted]{icml2026}
+% The [accepted] notice names the ICML proceedings, which is false for a course report (owner, Dec 5).
+\makeatletter
+\renewcommand{\ICML@appearing}{Final project report, ELEN E6885 Reinforcement Learning, Columbia
+University, December 2026.}
+\makeatother
 
 \usepackage{amsmath}
 \usepackage{amssymb}
@@ -326,7 +331,7 @@ of the bias (\cref{tab:belief}, supplement).
   \caption{Learning curves of the final runs at the primary setting ($h_0 = 0.05$): median and
     interquartile band over the 15 training seeds. Payoff is on 300 fixed curve
     episodes, not evaluation episodes: the figure documents convergence and is not a
-    result. Dotted: best rule on these episodes (\curverule); random policy: \curverandom.}
+    result. Dotted: best rule on these episodes (\curverule); random policy: $\curverandom$.}
   \label{fig:curves}
 \end{figure*}
 
