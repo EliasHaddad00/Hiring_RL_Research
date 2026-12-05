@@ -115,7 +115,7 @@ to learn an option's value before choosing it, add deadlines after which a box
 can no longer be opened or selected~\citep{qin2026}, staged inspection, with job recruitment as
 a motivating case~\citep{aouad2025}, and alternatives
 that may vanish during the search and are acquired only with some probability~\citep{brownuru2024};
-all are solved by threshold or index rules, without learning. Our bound and our strongest rule
+all are handled by threshold rules with proven guarantees, not by learned policies. Our bound and our strongest rule
 follow \citet{brown2020}, who relax with Lagrange multipliers the constraint that links many
 items competing for selection, screening applicants among them,
 and obtain an upper bound and index policies. NeurWIN trains a
@@ -124,7 +124,7 @@ index~\citep{nakhleh2021}; our index-structured actor also scores each candidate
 own state, but is trained end to end by policy gradient and need not be a Whittle index.
 
 \textbf{Selection by departure.} When members of a population leave at rates that depend on a
-hidden trait, the remainder is a selected group: the frailest die
+hidden trait, the remainder is a selected group: the frailest tend to die
 first~\citep{vaupel1985}, and the able find work first, so unemployment duration
 signals ability~\citep{jarosch2019}. Our survival-aware estimate applies this standard
 Bayesian correction to each candidate; we test whether a learned policy needs it.
@@ -199,7 +199,7 @@ learn the correction itself; H4b tests whether supplying it matters.
 
 \textbf{Agents.}\label{sec:agents}
 All agents are trained with proximal policy optimization~\citep{schulman2017} with invalid
-actions masked~\citep{huang2022}, as implemented in Stable-Baselines3~\citep{raffin2021}, and
+actions masked~\citep{huang2022}, as implemented in Stable-Baselines3~\citep{raffin2021} and its SB3-Contrib package, and
 share one critic on the
 whole observation; they differ in the actor. Let $x_i$ be the features of shown
 candidate $i$ and $g$ those of the firm. The
@@ -272,7 +272,7 @@ Six recorded departures from the registered plan change no hypothesis, margin or
 list (supplement).
 
 \textbf{Metric and decision rule.} The metric is the mean unshaped payoff over the evaluation
-episodes. Following \citet{agarwal2021}, the unit of analysis is the training seed and we
+episodes. Following \citet{agarwal2021}, the unit of analysis is the independent training run (one per seed) and we
 report interquartile means over seeds. A comparison takes the 95\% bootstrap
 interval of the difference, paired by episode, and a margin of 2\% of the comparator's payoff:
 \emph{equivalent} if the interval lies inside the margin; otherwise
