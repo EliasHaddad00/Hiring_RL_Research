@@ -113,31 +113,30 @@ choosing it is the subject of Pandora's problem. Recent variants add deadlines a
 can no longer be opened or selected~\citep{qin2026}, staged inspection, a cheap partial opening
 before a full one, with job recruitment as a motivating case~\citep{aouad2025}, and alternatives
 that may vanish during the search and are acquired only with some probability~\citep{brownuru2024}.
-These models are solved by threshold or index rules, without learning. Our candidates combine
-staged inspection with uncertain acceptance and limited availability, but availability ends at a
-random time that depends on hidden quality, and several roles are filled from a stream of
-arrivals. \citet{brown2020} study problems in which a decision maker repeatedly selects among
+These models are solved by threshold or index rules, without learning; in ours, availability
+ends at a random time that depends on hidden quality, and several roles are filled from a stream
+of arrivals. \citet{brown2020} study problems in which a decision maker repeatedly selects among
 many items, with screening a fixed set of applicants as one example. They relax the constraint
-that links the items with Lagrange multipliers; the relaxed problem splits into one problem per
-item and gives both an upper bound and index policies. Our bound and our strongest rule follow
-this construction. NeurWIN trains a network that maps the state of a single restless-bandit arm
+that links the items with Lagrange multipliers, which splits the problem into one per item and
+gives both an upper bound and index policies; our bound and our strongest rule follow this
+construction. NeurWIN trains a network that maps the state of a single restless-bandit arm
 to its Whittle index~\citep{nakhleh2021}; our index-structured actor also scores each candidate
 from that candidate's state, but is trained end to end by policy gradient and is not required to
 be a Whittle index.
 
 \textbf{Selection by departure.} When members of a population leave at rates that depend on a
-hidden trait, those who remain are a selected group: in mortality, the frailest die first and
-the survivors' average frailty falls~\citep{vaupel1985}; among the unemployed, the able find work
-first, so the long-term unemployed are a weaker group and their duration is a signal of ability,
-which economists call dynamic selection~\citep{jarosch2019}. Our survival-aware estimate is
-this standard Bayesian correction applied to each waiting candidate; what we test is whether a
-learned hiring policy needs it.
+hidden trait, those who remain are a selected group: the frailest die first, so the survivors'
+average frailty falls~\citep{vaupel1985}, and the able find work first, so the long-term
+unemployed are a weaker group and their duration is a signal of ability, which economists call
+dynamic selection~\citep{jarosch2019}. Our survival-aware estimate is this standard Bayesian
+correction applied to each waiting candidate; what we test is whether a learned hiring policy
+needs it.
 
 \textbf{Learning method.} We use proximal policy optimization~\citep{schulman2017} with invalid
 actions masked~\citep{huang2022}, as implemented in Stable-Baselines3~\citep{raffin2021}; the
 pooled actor adds a permutation-invariant summary of the candidate set in the manner of Deep
-Sets~\citep{zaheer2017}. We treat the training seed as the unit of analysis and report interval
-estimates, following \citet{agarwal2021}.
+Sets~\citep{zaheer2017}. Following \citet{agarwal2021}, we treat the training seed as the unit
+of analysis and report interval estimates.
 
 \textbf{Novelty.} To our knowledge, and within a search of OpenAlex, the Consensus paper index,
 OpenReview and the web on 12 and 30 November 2026 (record in the supplement), no
