@@ -3,12 +3,12 @@
 % State on Dec 5, 2026 (all runs scored, verdicts in results/final/verdicts.txt):
 %   All sections are written. The body was cut in two passes (Dec 4 and 5) and now ends on
 %   page 5, about three lines above the bottom; the references start below it on page 5. Any added
-%   sentence must be paid for with a removed one (pull requests "paper-five-page-cut-2", "paper-wording-fixes").
+%   sentence must be paid for with a removed one (pull requests "paper-five-page-cut-2", "paper-wording-fixes", "paper-finish").
 %   What was cut from the verdict paragraphs is in the supplement, "Detail behind the verdicts".
 %   Numbers called exploratory come from results/final/exploratory.txt and
 %   results/exploratory/doubling_c08.txt (not registered).
-%   Owner items: author name and email, the \pending tag in "Reproducibility", the \pending
-%   contribution statement.
+%   No placeholder is left (Dec 5). "Reproducibility" names the tag final-submission, which does
+%   NOT exist yet: the owner creates it on the commit of the final PDF.
 % No number from tuning seeds or development episodes is given as a result.
 % Every table and figure is written by experiments/analysis/ (make_figures.py); do not edit them here.
 % The body stands on its own; the supplement holds detailed methodology and the full version of
@@ -26,6 +26,12 @@
 
 % Course report, not a blind submission: the [accepted] option shows the author block.
 \usepackage[accepted]{icml2026}
+% The [accepted] notice names the ICML proceedings, which is false for a course report (owner, Dec 5).
+\makeatletter
+\renewcommand{\ICML@appearing}{Final project report, ELEN E6885 Reinforcement Learning, Columbia
+University, December 2026.}
+\makeatother
+\hypersetup{pdfsubject={Final project report, ELEN E6885 Reinforcement Learning, Columbia University, December 2026}}
 
 \usepackage{amsmath}
 \usepackage{amssymb}
@@ -48,10 +54,10 @@
     Do Simple Rules Leave Anything for Reinforcement Learning?}
 
   \begin{icmlauthorlist}
-    \icmlauthor{Author name}{cu}
+    \icmlauthor{Elias Haddad}{cu}
   \end{icmlauthorlist}
   \icmlaffiliation{cu}{ELEN E6885 Reinforcement Learning, Columbia University, New York, USA}
-  \icmlcorrespondingauthor{Author name}{author@columbia.edu}
+  \icmlcorrespondingauthor{Elias Haddad}{eh3201@columbia.edu}
   \icmlkeywords{reinforcement learning, sequential hiring, costly inspection, index policies, upper bounds}
   \vskip 0.3in
 ]
@@ -326,7 +332,7 @@ of the bias (\cref{tab:belief}, supplement).
   \caption{Learning curves of the final runs at the primary setting ($h_0 = 0.05$): median and
     interquartile band over the 15 training seeds. Payoff is on 300 fixed curve
     episodes, not evaluation episodes: the figure documents convergence and is not a
-    result. Dotted: best rule on these episodes (\curverule); random policy: \curverandom.}
+    result. Dotted: best rule on these episodes (\curverule); random policy: $\curverandom$.}
   \label{fig:curves}
 \end{figure*}
 
@@ -485,15 +491,15 @@ against a benchmark of about 20~\citep{gem2025}), so its results are not
 quantitative predictions about hiring practice.
 
 \textbf{Reproducibility.} Code, configurations, the pre-registration, run logs and the script that regenerates
-every table and figure are at \url{https://github.com/EliasHaddad00/Hiring_RL_Research} (tag
-\texttt{preregistration}); trained models are on the release \texttt{final-models}, with
-checksums. \pending{tag of the submitted version.}
+every table and figure are at \url{https://github.com/EliasHaddad00/Hiring_RL_Research} (tags
+\texttt{preregistration} and \texttt{final-submission}); trained
+models are on the release \texttt{final-models}, with checksums.
 
 \bibliography{references}
 \bibliographystyle{icml2026}
 
 \section*{Contributions of Team Members}
-\pending{statement by the owner.}
+This project was carried out by a single author, Elias Haddad. There are no other team members.
 
 % ---------------------------------------------------------------------------------------------
 \newpage
@@ -790,5 +796,6 @@ reward is $r + \gamma \Phi(s') - \Phi(s)$. All reported payoffs are unshaped.
 \textbf{Seed cutoff.} If the main runs are not finished by the end of 4 December, a setting not
 yet started is run with seeds 1001 to 1010 only and reported as a deviation. The cutoff is a
 date and never depends on results. The primary setting and the H4b runs always get 15 seeds.
+All 360 main runs finished on 28 November with 15 seeds each, so the cutoff was never applied.
 
 \end{document}
