@@ -82,10 +82,9 @@
 Hiring is a search under time pressure. An interview sharpens the employer's estimate of a
 candidate, but its result arrives a day later, and in that day the candidate may accept another
 job. The strongest candidates are the likeliest to go, and a candidate who has waited is more
-likely to turn an offer down. Every day the employer must decide whom to interview, whom to make
-an offer to, and whom to let wait.
+likely to turn an offer down.
 
-Close relatives of this problem are well understood. Pandora's problem prices costly
+Close relatives of this problem are well understood: Pandora's problem prices costly
 inspection, and Lagrangian relaxation gives index policies and upper bounds when many items
 compete for a few selections (\cref{sec:related}). None of these covers departures that depend
 on hidden quality together with delayed interview results, declining acceptance and several
@@ -99,18 +98,13 @@ or beat the best rule on the full problem? \textbf{RQ3}: is a policy that scores
 separately (index-structured) enough once candidates can leave? \textbf{RQ4}: does correcting
 the quality estimate for survival change decisions and payoff?
 
-We contribute (i) a simulator in which rules and learned agents act through the same interface
-(\cref{sec:problem}); (ii) three yardsticks built before any agent was trained: tuned rules, the
-exact optimum of a small instance, and a Lagrangian upper bound (\cref{sec:yardsticks}); (iii)
-an index-structured, a pooled and an unrestricted actor, which separate the effect of symmetry
-from that of pool awareness, and a survival-aware estimate (\cref{sec:methods}); and (iv) a
-pre-registered comparison with equal tuning budgets and a 2\% equivalence margin
-(\cref{sec:protocol}). We wrote down in advance that the agents would most likely tie the best
-rule; a tie is a planned outcome here, not a failure.
-In short: tuned rules come close to both yardsticks; the agents tie the best rule and do not
-beat it; the comparison of actors shows no cost of index structure under poaching and is
-confounded with training length; and the correction helps a fixed rule but not an agent that
-sees the days waited (\cref{sec:results}).
+We contribute a simulator in which rules and learned agents act through the same interface
+(\cref{sec:problem}); three yardsticks built before any agent was trained: tuned rules, the
+exact optimum of a small instance, and a Lagrangian upper bound (\cref{sec:yardsticks}); three
+actors that separate the effect of symmetry from that of pool awareness, and a survival-aware
+estimate (\cref{sec:methods}); and a pre-registered comparison with equal tuning budgets and a
+2\% equivalence margin (\cref{sec:protocol}). We wrote down in advance that the agents would
+most likely tie the best rule; a tie is a planned outcome here, not a failure.
 
 % ---------------------------------------------------------------------------------------------
 \section{Background and Related Work}
@@ -128,10 +122,10 @@ arrivals. \citet{brown2020} study problems in which a decision maker repeatedly 
 many items, with screening a fixed set of applicants as one example. They relax the constraint
 that links the items with Lagrange multipliers; the relaxed problem splits into one problem per
 item and gives both an upper bound and index policies. Our bound and our strongest rule follow
-this construction. Index functions have also been learned: NeurWIN trains a network that maps
-the state of a single restless-bandit arm to its Whittle index~\citep{nakhleh2021}. Our
-index-structured actor also scores each candidate from that candidate's state, but it is trained
-end to end by policy gradient and is not required to be a Whittle index.
+this construction. NeurWIN trains a network that maps the state of a single restless-bandit arm
+to its Whittle index~\citep{nakhleh2021}; our index-structured actor also scores each candidate
+from that candidate's state, but is trained end to end by policy gradient and is not required to
+be a Whittle index.
 
 \textbf{Selection by departure.} When members of a population leave at rates that depend on a
 hidden trait, those who remain are a selected group: in mortality, the frailest die first and
@@ -147,11 +141,8 @@ pooled actor adds a permutation-invariant summary of the candidate set in the ma
 Sets~\citep{zaheer2017}. We treat the training seed as the unit of analysis and report interval
 estimates, following \citet{agarwal2021}.
 
-\textbf{Novelty.} We searched OpenAlex (by keyword, and the papers citing \citet{brown2020},
-\citet{aouad2025}, \citet{nakhleh2021} and \citet{qin2026}), the Consensus paper index, OpenReview
-and the web on 12 and 30 November 2026, combining reinforcement learning or learned policies
-with hiring, secretary and Pandora problems, abandonment, survivorship and index policies; Google
-Scholar and arXiv's own search were not reachable. To our knowledge, and within that search, no
+\textbf{Novelty.} To our knowledge, and within a search of OpenAlex, the Consensus paper index,
+OpenReview and the web on 12 and 30 November 2026 (record in the supplement), no
 published work trains and evaluates a learned policy for this combined setting: sequential costly
 interviews, quality-dependent departures, declining acceptance and a deadline, measured against
 an exact optimum and an upper bound. We do not claim to be the first to learn index policies, to
@@ -617,6 +608,13 @@ download. The script \texttt{make\_figures.py} regenerates every table and figur
 \label{sec:supplement}
 The assignment allows the detailed methodology of an algorithm as supplementary material. Nothing
 here is needed to read the results.
+
+\textbf{Literature search behind the novelty statement.} We searched OpenAlex (by keyword, and
+the papers citing \citet{brown2020}, \citet{aouad2025}, \citet{nakhleh2021} and
+\citet{qin2026}), the Consensus paper index, OpenReview and the web on 12 and 30 November 2026,
+combining reinforcement learning or learned policies with hiring, secretary and Pandora
+problems, abandonment, survivorship and index policies; Google Scholar and arXiv's own search
+were not reachable.
 
 \textbf{Order of a day.} The results depend on the timing rules, so we fix them: (1) yesterday's
 interview results are revealed; (2) new candidates arrive; (3) the firm makes offers, one at a
