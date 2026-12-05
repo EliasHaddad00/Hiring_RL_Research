@@ -168,34 +168,28 @@ so stronger candidates leave sooner. The payoff of an episode is the total quali
 accepted hires minus the interview costs, and the firm maximises its expectation. The episode ends
 when all roles are filled or after day $T$.
 
-\textbf{Why it is a race.} Waiting has two prices. An interview improves the estimate of $q_i$,
-but its result arrives the next morning, after one more night of poaching and with a lower
-acceptance probability. And by \cref{eq:hazard} the candidates who are still available are, on
-average, weaker than their scores suggest (\cref{sec:belief}).
-
 \textbf{Timing and interface.} Each day runs in a fixed order: yesterday's interview results,
 arrivals, offers one at a time, interviews (at most $K$ per day and three per candidate), then
-poaching overnight, so a candidate interviewed today can be offered tomorrow at the earliest.
-The policy makes one masked choice at a time, to interview or make an offer to one of the
-$N = 10$ shown candidates (those with the highest estimates) or to end the day, through a view
-that rules and learned agents share; the supplement gives the full timing rules and the
-observation.
+poaching overnight. An interview result therefore arrives after one more night of poaching and
+with a lower acceptance probability, which makes the task a race. The policy makes one masked
+choice at a time, to interview or make an offer to one of the $N = 10$ shown candidates (those
+with the highest estimates) or to end the day, through a view that rules and learned agents
+share (details in the supplement).
 
 \textbf{Two parameter sets.} The \emph{stress} scenario, our main test bed, has $T = 60$,
-$m = 3$, $\lambda = 1.5$, $K = 3$, $\sigma_R = 1.5$, $\sigma_I = 1$, $c = 0.05$, $a_0 = 0.9$ and
-$\kappa = 0.6$, at five pressure levels: none ($h_0 = 0$, $\beta = 0$) and
-$h_0 \in \{0, 0.02, 0.05, 0.10\}$ with $\beta = 0.03$; $h_0 = 0.05$ is the primary setting. Its
-pressure is harsher than hiring benchmarks support. The \emph{calibrated} scenario moves five
-values toward published recruiting
+$m = 3$ and $K = 3$, at five pressure levels: none ($h_0 = 0$, $\beta = 0$) and
+$h_0 \in \{0, 0.02, 0.05, 0.10\}$ with $\beta = 0.03$; $h_0 = 0.05$ is the \emph{primary
+setting}. Its pressure is harsher than hiring benchmarks support. The \emph{calibrated} scenario
+moves five values toward published recruiting
 statistics~\citep{shrm2025,gem2025,ashby2024,cronofy2024,sackett2023}; \cref{tab:scenarios} in
-the supplement lists both sets and the source of each calibrated value.
+the supplement lists every value of both sets.
 
 \textbf{A small instance that can be solved exactly.} With one role, twelve days, at most one
 arrival per day (probability 0.6), one interview per day, at most two interviews per candidate,
-at most two candidates in the pool and scores reported in three bins, the belief state is finite
-and the optimal policy follows from dynamic programming (\cref{sec:yardsticks}). When a third
-candidate arrives, the one with the lowest estimate is dropped automatically. The same simulator
-class runs this instance, so it is a known-answer test for every learned agent.
+at most two candidates in the pool (a third arrival drops the one with the lowest estimate) and
+scores reported in three bins, the belief state is finite and the optimal policy follows from
+dynamic programming (\cref{sec:yardsticks}). The same simulator class runs this instance, so it
+is a known-answer test for every learned agent.
 
 % ---------------------------------------------------------------------------------------------
 \section{Approach}
@@ -217,9 +211,8 @@ nights of poaching has the posterior
   \mathcal{N}(q;\, \mu_n, s_n^2)\,\bigl(1 - h(q)\bigr)^{d},
   \label{eq:survival}
 \end{equation}
-whose mean $\hat q(\mu_n, n, d)$ is the \emph{survival-aware} estimate. The triple
-$(\mu_n, n, d)$ is a sufficient statistic, and the mean is a one-dimensional integral that we
-compute by Gauss--Hermite quadrature. The correction is not small: under the stress noise
+whose mean $\hat q(\mu_n, n, d)$ is the \emph{survival-aware} estimate, a one-dimensional
+integral that we compute by Gauss--Hermite quadrature. The correction is not small: under the stress noise
 levels, a candidate with a resume-only naive estimate of 1.0 who is still available after seven
 days has a survival-aware estimate of 0.88, 0.72 and 0.48 at $h_0 = 0.02$, $0.05$ and $0.10$.
 The observation always contains the days waited, so an agent given the naive estimate could in
@@ -227,9 +220,8 @@ principle learn the correction itself; hypothesis H4b tests whether supplying it
 
 \subsection{Agents}
 \label{sec:agents}
-All agents are trained with proximal policy optimization with action masking, one process per
-run, and share the same critic: a fully connected network on the whole observation. They differ
-only in the actor. Write $x_i$ for the features of shown candidate $i$ and $g$ for the firm's
+All agents are trained with proximal policy optimization with action masking and share the same
+critic, a fully connected network on the whole observation. They differ only in the actor. Write $x_i$ for the features of shown candidate $i$ and $g$ for the firm's
 features.
 
 \textbf{Unrestricted actor.} A fully connected network maps the whole observation to the
@@ -256,8 +248,8 @@ for final scoring. The reward is the unshaped payoff.
 estimate $e$: a \emph{static bar} (offer if $e$ exceeds a constant); a \emph{falling bar} that
 decreases with time and with the number of open roles; a \emph{one-interview} rule that
 interviews candidates above a lower bar and offers after the result; and a rule with \emph{up to
-two interviews}. Each family contains the ones before it. On the last day every rule offers to
-any candidate with a positive estimate. The fifth rule, the \emph{price-directed} rule, comes
+two interviews}. Each family contains the ones before it. The fifth rule, the
+\emph{price-directed} rule, comes
 from the bound below. It is an index policy in the sense of \citet{brown2020}, with one
 difference of ours: at every decision it recomputes the price of a hire that the relaxation
 would charge in the current state, and then lets each candidate take its own best action at that
@@ -265,8 +257,7 @@ price, offers first. It has two tuned parameters, a multiplier on that price and
 Every rule exists in two versions, using the naive or the survival-aware estimate.
 
 \textbf{Exact optimum on the small instance.} A candidate's state is its resume bin, its
-interview outcome counts and its days waited; the pool is a sorted tuple of such states. Backward
-induction over (day, pool), through the offer phase, the interview phase and the night, gives the
+interview outcome counts and its days waited. Backward induction over the day and the pool gives the
 optimal expected payoff, $0.6333$. The same backward pass with a trained agent's greedy action in
 place of the maximum gives that agent's expected payoff exactly, with no sampling, which is how
 agents are scored on this instance.
@@ -635,6 +626,11 @@ results seen, the days waited and whether the candidate was interviewed today, a
 firm, the days left, the roles left, the interview slots left today, the pool size and whether
 offers are still open today. Features are scaled by fixed constants inside the simulator,
 identically for every candidate slot.
+
+\textbf{Rules and exact solver.} On the last day every rule offers to any candidate with a
+positive estimate. In the exact solver the pool is a sorted tuple of candidate states, and the
+backward induction over (day, pool) runs through the offer phase, the interview phase and the
+night.
 
 \textbf{Parameter sets.} \Cref{tab:scenarios} lists the two parameter sets. In the calibrated
 scenario the horizon matches a median time to fill of 60 to 61 days at large
