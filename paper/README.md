@@ -1,8 +1,6 @@
 # Paper
 
-`main.tex` is the ICML 2026 source (at most 5 pages, excluding references and the contribution statement). Status, Nov 21: problem, approach, protocol and rule results written; introduction and related work are drafts; PPO results, ablations, failure modes and conclusion are marked placeholders (see the header of `main.tex`). Earlier status, Nov 14: skeleton with all section
-headings; only Section 3 (problem and simulator) is drafted. It compiles (Nov 21, MiKTeX 25.12, 3 pages; one overfull line). Earlier: there
-was no LaTeX installation on the development machine.
+`main.tex` is the ICML 2026 source (at most 5 pages, excluding references and the contribution statement). Status, Dec 4: every section is written from the final verdicts. The body was cut by steps A to I of the cut list (`notes/verdict_review_dec1.md`, "Page count"): it ended 7.3 pages in before and ends 6.6 pages in now, so it is **still about 1.6 pages over the limit**; the next cuts are the owner's decision (pull request `paper-five-page-cut`). The tuning table and the estimate table are in the supplement, with their key figures in the body. Open owner items: author name and email, the tag in "Reproducibility", the contribution statement. It compiles (Dec 4, MiKTeX, 13 pages; no undefined reference; one overfull line, a URL in the references).
 
 ## Style files
 
