@@ -305,10 +305,47 @@ seed list. The supplement gives the details of all four.
 % ---------------------------------------------------------------------------------------------
 \section{Results}
 \label{sec:results}
-Every verdict below is the output of the registered decision rule, run once on the evaluation
-episodes with nothing changed afterwards (\texttt{results/final/verdicts.txt}). Where a bare
-verdict could mislead we add the reading we think is fair, and we mark as \emph{exploratory}
-every comparison that was not registered (\texttt{results/final/exploratory.txt}).
+\Cref{tab:verdicts} lists every verdict of the registered decision rule, run once on the
+evaluation episodes with nothing changed afterwards. Where a bare verdict could mislead we add
+the reading we think is fair, and we mark as \emph{exploratory} every comparison that was not
+registered (\texttt{results/final/exploratory.txt}).
+
+\begin{table}[t]
+  \caption{Registered verdicts, copied from \texttt{results/final/verdicts.txt}: estimate,
+    95\% interval (98.33\% for H2b), margin, verdict of the decision rule. H2a: actor minus
+    exact optimum, small instance. H2b: actor minus best rule, $h_0 = 0.05$. H3: unrestricted
+    minus index-structured actor. H4a: survival-aware minus naive estimate inside the best
+    rule. H4b: agent with the naive minus agent with the survival-aware estimate, $h_0 = 0.05$.
+    H1a and H1b are shares of the optimum and of the bound, without a margin.}
+  \label{tab:verdicts}
+  \centering
+  \begin{footnotesize}
+    \begin{tabular}{@{}l@{\hskip 5pt}c@{\hskip 5pt}c@{\hskip 5pt}c@{\hskip 5pt}l@{}}
+      \toprule
+      Hypothesis & Estimate & Interval & Margin & Verdict \\
+      \midrule
+      H1a & 96.33\% & exact & & holds \\
+      H1b, six settings & \multicolumn{2}{c}{88.51 to 92.24\% ($\pm 0.63$ to $\pm 1.17$)} & & does not hold \\
+      \midrule
+      H2a, index & $-0.0078$ & $-0.0138$, $-0.0062$ & $0.0127$ & worse \\
+      \quad pooled & $-0.0048$ & $-0.0056$, $-0.0039$ & $0.0127$ & equivalent \\
+      \quad unrestr. & $-0.0048$ & $-0.0051$, $-0.0045$ & $0.0127$ & equivalent \\
+      H2b, index & $-0.0058$ & $-0.0252$, $+0.0156$ & $0.0713$ & equivalent \\
+      \quad pooled & $+0.0128$ & $-0.0067$, $+0.0321$ & $0.0713$ & equivalent \\
+      \quad unrestr. & $-0.0439$ & $-0.0665$, $-0.0237$ & $0.0713$ & equivalent \\
+      H3, $h_0 = 0$ & $-0.1071$ & $-0.1428$, $-0.0643$ & $0.0764$ & worse \\
+      \quad $h_0 = 0.02$ & $-0.0748$ & $-0.0918$, $-0.0519$ & $0.0742$ & worse \\
+      \quad $h_0 = 0.05$ & $-0.0381$ & $-0.0511$, $-0.0279$ & $0.0712$ & equivalent \\
+      \quad $h_0 = 0.10$ & $-0.0178$ & $-0.0286$, $-0.0066$ & $0.0672$ & equivalent \\
+      H4a, $h_0 = 0.05$ & $+0.0635$ & $+0.0473$, $+0.0794$ & $0.0700$ & better \\
+      \quad $h_0 = 0.10$ & $+0.0792$ & $+0.0613$, $+0.0967$ & $0.0661$ & better \\
+      H4b, index & $-0.0071$ & $-0.0228$, $+0.0044$ & $0.0712$ & equivalent \\
+      \quad pooled & $+0.0006$ & $-0.0081$, $+0.0099$ & $0.0715$ & equivalent \\
+      \quad unrestr. & $-0.0090$ & $-0.0208$, $+0.0013$ & $0.0704$ & equivalent \\
+      \bottomrule
+    \end{tabular}
+  \end{footnotesize}
+\end{table}
 
 \subsection{Rules against the bound (RQ1)}
 \label{sec:rq1}
@@ -329,27 +366,26 @@ resume alone, while at $h_0 = 0.10$ the tuned one- and two-interview rules stop 
 coincide with the falling bar. The price-directed rule scores highest at every setting; without
 pressure the two-interview rule, chosen on the tuning episodes, stays the comparator.
 
-\textbf{H1b does not hold.} The best rule earns 92.2\% of the bound without pressure, 91.0,
-89.6, 89.4 and 89.8\% at $h_0 = 0$, 0.02, 0.05 and 0.10, and 88.5\% in the calibrated scenario
-(half-widths 0.6 to 1.2 points). The share without pressure is above the predicted 85 to 91\%,
-and the shortfall, 9.0, 10.4, 10.6 and 10.2\% across the four poaching levels, does not rise at
-every step as the rule required. Both misses are narrow: five of six settings are in range, and
-the shortfall at $h_0 = 0.10$ exceeds that at $h_0 = 0$ by 0.2 to 2.2 points. We had fixed the
-stricter readings before scoring and report the verdict they give. Because the bound is loose
-(\cref{sec:yardsticks}), the 8 to 12\% is an upper limit on what any policy could add.
+\textbf{H1a holds.} On the small instance the comparison is exact: the best tuned rule, one
+interview with the survival-aware estimate, earns 96.3\% of the optimum, against the 95\% asked.
+(The price-directed rule is not defined on this instance.)
 
-\textbf{H1a holds.} On the small instance the comparison is exact. The best tuned rule, one
-interview with the survival-aware estimate, has an expected payoff of $0.6101$: 96.3\% of
-$0.6333$, against the 95\% asked. (The price-directed rule is not defined on this instance.)
+\textbf{H1b does not hold,} narrowly. The best rule's share of the bound without pressure,
+92.2\%, is above the predicted 85 to 91\%, while the other five settings are in range. And the
+shortfall, 9.0, 10.4, 10.6 and 10.2\% across the four poaching levels, does not rise at every
+step as the rule required, although the shortfall at $h_0 = 0.10$ exceeds that at $h_0 = 0$ by
+0.2 to 2.2 points. We had fixed the stricter readings before scoring and report the verdict
+they give. Because the bound is loose (\cref{sec:yardsticks}), the shortfall is an upper limit
+on what any policy could add.
 
 \subsection{The two estimates inside a rule (H4a)}
 \label{sec:h4a}
-\textbf{H4a holds.} The registered test swaps the estimate inside the best rule and keeps its
-parameters. For the price-directed rule the survival-aware estimate then adds $0.064$ (95\%
-interval $0.047$ to $0.079$) at $h_0 = 0.05$ and $0.079$ ($0.061$ to $0.097$) at $h_0 = 0.10$,
-and changes the decision on 0.87\% and 1.52\% of candidate-days; the rule returns \emph{better}
-at both levels. Two qualifications. \emph{Better} means that the interval lies above zero and
-not wholly inside the margin; at $h_0 = 0.05$ the gain itself is 1.8\% of the payoff. And the
+\textbf{H4a holds.} The registered test swaps the estimate inside the best rule, the
+price-directed one, and keeps its parameters. The survival-aware estimate then changes the
+decision on 0.87\% and 1.52\% of candidate-days at $h_0 = 0.05$ and $0.10$, and the rule returns
+\emph{better} at both levels. Two qualifications. \emph{Better} means that the interval lies
+above zero and not wholly inside the margin; at $h_0 = 0.05$ the gain itself, 1.8\% of the
+payoff, is inside the margin. And the
 gain shrinks when the naive version is tuned for itself (exploratory for this rule): to $+0.011$
 ($-0.006$ to $+0.029$) at $h_0 = 0.05$ and $+0.048$ ($+0.036$ to $+0.060$) at $h_0 = 0.10$,
 which the rule would call \emph{equivalent}. Retuning the rule's price multiplier absorbs much
@@ -389,60 +425,54 @@ primary setting, and \cref{fig:curves_all} for every setting with all six logged
 pooled actor is flat at every stress setting, the unrestricted actor is \emph{changing} at every
 full-problem setting (0.8 to 2.9\% of its payoff over the last fifth of its 10 million steps)
 and the index-structured actor at four of the six (0.5 to 0.8\%). The learning rate falls to
-zero over that stretch, so this test is descriptive; a doubling test is the stronger evidence.
-The registered one used the starting hyperparameters at the primary setting alone; an
-exploratory one with the final configuration is in the supplement. We do not claim that the
-index-structured and unrestricted agents had converged: every verdict on them below is a
-verdict at the registered training length (3 and 10 million steps).
+zero over that stretch, so this test is descriptive; a doubling test, which trains twice as
+long, is the stronger evidence. The registered one used the starting hyperparameters at the
+primary setting alone; an exploratory one with the final configuration is reported under H3.
+We do not claim that the index-structured and unrestricted agents had converged: every verdict
+on them is a verdict at the registered training length (3 and 10 million steps).
 
-\textbf{H2a (small instance) holds for the pooled and the unrestricted actor, not for the
-index-structured one.} Their exact payoffs are 99.25\% and 99.22\% of the optimum, intervals
-inside the margin. For the index-structured actor the difference from the optimum is $-0.0078$
-with interval $-0.0138$ to $-0.0062$, which crosses the margin of $0.0127$: \emph{worse}. Twelve
+\textbf{H2a holds for the pooled and the unrestricted actor, not for the index-structured
+one.} On the small instance their exact payoffs are 99.25\% and 99.22\% of the optimum. The
+index-structured actor's interval crosses the margin: twelve
 of its seeds reach 98.2 to 99.4\% of the optimum; three reach only 95.4 to 96.3\%. The mean over
 seeds, 98.3\%, would have passed the mark we used before the tag; the interval rule, chosen
-before scoring, is stricter. The failure is one of reliability across seeds.
+before scoring, is stricter. The failure is one of reliability across seeds (\cref{sec:hurdles}).
 
-\textbf{H2b (primary setting) holds for all three actors, as a tie.} Against the price-directed
-rule ($3.564$) the differences are $-0.006$ ($-0.025$ to $+0.016$) for the index-structured,
-$+0.013$ ($-0.007$ to $+0.032$) for the pooled and $-0.044$ ($-0.067$ to $-0.024$) for the
-unrestricted actor, at the Bonferroni level of 98.33\%, all inside the margin of $0.071$:
-\emph{equivalent}, the outcome we had planned for. No actor beats the rule. ``At least as good''
+\textbf{H2b holds for all three actors, as a tie.} At the primary setting every actor is
+\emph{equivalent} to the price-directed rule, the outcome we had planned for. No actor beats the
+rule. ``At least as good''
 holds only in the sense of equivalence: the unrestricted actor is below the rule with every one
 of its seeds. The $t$-tests against the rule's score (adjusted $p = 0.52$, $10^{-4}$ and below
-$10^{-4}$) treat the episodes as fixed: on these episodes all 15 pooled seeds score above the
-rule, by $0.012$ on average, a difference the interval, which also redraws episodes, does not
-separate from zero.
+$10^{-4}$) treat the episodes as fixed, which the interval does not.
 
 \emph{Exploratory: other settings.} The tie does not carry over for every actor. The pooled
 actor is equivalent to the best rule at five settings and above it without pressure ($+0.064$,
 $+0.045$ to $+0.085$). The index-structured actor is worse at $h_0 = 0$ ($-0.084$) and in the
-calibrated scenario ($-0.032$); the unrestricted actor is worse at four settings, by $0.09$ to
+calibrated scenario ($-0.032$). The unrestricted actor is worse at four settings, by $0.09$ to
 $0.19$. Hyperparameters were tuned at $h_0 = 0.05$ only.
 
-\textbf{H3 does not hold.} Unrestricted minus index-structured is $-0.107$ at $h_0 = 0$
-(\emph{worse}), $-0.075$ at 0.02 (\emph{worse}), $-0.038$ at 0.05 and $-0.018$ at 0.10 (both
-\emph{equivalent}). H3 required equivalence at $h_0 = 0$. The difference does rise at every
+\textbf{H3 does not hold.} H3 required equivalence at $h_0 = 0$, where the unrestricted actor is
+\emph{worse} than the index-structured one. The difference does rise at every
 step, but not in the predicted sense: the unrestricted actor
 never leads, its deficit only shrinks. This is a result at the registered training length (10
-million steps): the unrestricted actor was changing most ($+0.073$ in the last fifth) exactly
-where the deficit is largest. Two exploratory contrasts sharpen this. The pooled actor, with the
-same hyperparameters and length, is above the unrestricted one by $0.19$ at $h_0 = 0$ and by
-$0.025$ at $h_0 = 0.10$: without weight sharing the unrestricted actor ends lower at this
-budget. We do not claim a limit on what its network can represent; but twice the budget, on
-tuning seeds, left it $0.18$ below the pooled actor at $h_0 = 0$ (from $0.22$) and $0.06$ below
-at $h_0 = 0.05$ (unchanged), so length alone does not explain the deficit (exploratory,
-supplement). And pooled minus index-structured, the contrast that
+million steps): the plateau test reported the largest change ($+0.073$ in the last fifth)
+exactly where the deficit is largest. Two exploratory contrasts sharpen this. The pooled actor,
+with the same hyperparameters and length, is above the unrestricted one by $0.19$ at $h_0 = 0$
+and by $0.025$ at $h_0 = 0.10$: without weight sharing the unrestricted actor ends lower at this
+budget. We do not claim a limit on what its network can represent; but in the doubling test with
+the final configuration (tuning seeds) twice the budget added nothing at $h_0 = 0.05$ and $0.04$
+at $h_0 = 0$ (95\% interval $-0.02$ to $+0.11$), and left the unrestricted actor $0.18$ below
+the pooled one at $h_0 = 0$ (from $0.22$) and $0.06$ below at $h_0 = 0.05$ (unchanged). Length
+alone does not explain the deficit, though a modest gain from longer training at $h_0 = 0$
+cannot be ruled out. And pooled minus index-structured, the contrast that
 isolates pool awareness, is $+0.086$ at $h_0 = 0$ (\emph{better}) and shrinks to $+0.032$,
 $+0.019$ and $+0.007$ (\emph{equivalent}) as poaching rises. We find no sign that departures
 make index structure costly; if anything it costs most when nobody leaves.
 
-\textbf{H4b does not hold.} Its payoff half is met: naive minus survival-aware is $-0.007$,
-$+0.001$ and $-0.009$ (index-structured, pooled, unrestricted), each \emph{equivalent}. An agent
-that sees the days waited does not need the corrected estimate. The speed half is not met:
-median steps to 95\% of the final payoff are 600{,}000 against 450{,}000, 900{,}000 against
-1{,}050{,}000, and 1.5 million for both (survival-aware against naive), and every interval of
-the difference contains zero. Curves are evaluated every 150{,}000 steps, so the test is coarse.
+\textbf{H4b does not hold.} Its payoff half is met: with either estimate the payoffs are
+\emph{equivalent}, so an agent that sees the days waited does not need the corrected estimate.
+The speed half is not met: every interval of the difference in steps to 95\% of the final payoff
+contains zero. Curves are evaluated every 150{,}000 steps, so the test is coarse.
 
 \subsection{Tuning and ablations}
 \label{sec:ablations}
@@ -462,9 +492,9 @@ bought little: the starting configuration was already within about 0.02 of the b
 actor, and the five finalists at full length lie within 0.02 to 0.09 of each other. What the
 search shows is how badly a poor configuration does, most of all for the index-structured actor
 (worst 2.77 against a median of 3.37). In \cref{tab:ablations} one change matters: a discount of
-0.99 instead of 1.0 costs 0.19, on every seed. For the other nine changes the three-seed range
-contains zero, and with three seeds we cannot rank them or call any of them harmless. That
-includes potential-based reward shaping and an end-day score that also reads the pool summary.
+0.99 instead of 1.0 costs 0.19, on every seed. For the other nine changes, potential-based
+reward shaping and an end-day score that also reads the pool summary among them, the three-seed
+range contains zero, and with three seeds we cannot rank them or call any of them harmless.
 
 \subsection{Hurdles and failure modes}
 \label{sec:hurdles}
@@ -480,13 +510,12 @@ includes potential-based reward shaping and an end-day score that also reads the
 \end{table}
 
 \textbf{What we tested.} (a) \emph{Discounting.} Episodes last about 200 decisions and most
-reward arrives late; a discount of 0.99 loses 0.19, the largest effect we measured
+reward arrives late, so the discount of 0.99 has the largest effect we measured
 (\cref{tab:ablations}). (b) \emph{Training length.} At the registered lengths the plateau test
-reports the unrestricted actor as \emph{changing} at every full-problem setting and the
-index-structured actor at four, and the pooled actor as flat at every stress setting
-(\cref{tab:plateau}); the test is descriptive, and in the exploratory doubling test twice the
-budget did not close the unrestricted actor's gap to the pooled one. (c) \emph{Weight sharing.} With identical hyperparameters and length, the pooled
-actor ends $0.025$ to $0.19$ above the unrestricted one (exploratory). On the small instance,
+still reported change for the unrestricted and the index-structured actor, and twice the budget
+did not close the unrestricted actor's gap to the pooled one (H3). (c) \emph{Weight sharing.}
+With identical hyperparameters and length, the pooled actor ends above the unrestricted one at
+every poaching level (exploratory, H3). On the small instance,
 where 10 million steps suffice, the two are level. (d) \emph{Reliability.} The
 index-structured actor fails H2a through three seeds. Priced exactly (\cref{tab:mistakes},
 right), those three lose 1.8\% of the optimum to missed interviews and 1.0\% to unneeded ones,
@@ -497,14 +526,14 @@ and unrestricted actors tie the rule where they were tuned and fall below it els
 
 \textbf{What the agents do differently.} Against the best rule at the primary setting
 (\cref{tab:mistakes}, left) an agent interviews where the rule would not about twice per
-episode, offers earlier about once per episode, and almost never picks a different candidate;
-these habits cost the pooled and the index-structured actor nothing measurable in payoff.
+episode, offers earlier about once per episode, and almost never picks a different candidate.
+These habits cost the pooled and the index-structured actor nothing measurable in payoff.
 
 \textbf{Conjecture, not tested.} Pool awareness may help most at $h_0 = 0$ because pools grow
 largest when nobody leaves, so that more candidates compete for the three interview slots. The
 index-structured actor's spread across seeds may come from its higher learning rate and smaller
-minibatch. Whether training beyond twice the registered length would narrow the unrestricted
-actor's deficit is open; twice the length did not close it (exploratory, \cref{sec:conclusion}).
+minibatch, and training beyond twice the registered length might still narrow the unrestricted
+actor's deficit.
 
 % ---------------------------------------------------------------------------------------------
 \section{Limitations and Conclusion}
