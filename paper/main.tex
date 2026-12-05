@@ -275,8 +275,8 @@ survival-aware agent learns in fewer steps.
 
 \textbf{Seeds and episodes.} Tuning uses training seeds 101 to 103 and
 4{,}000 tuning episodes. Final runs use training seeds 1001 to 1015, fifteen per condition, and
-are scored on 10{,}000 evaluation episodes that nothing was tuned on. A third set of episodes
-serves tests and learning curves only. No seed is dropped.
+are scored on 10{,}000 evaluation episodes that nothing was tuned on; learning curves use a
+third set of episodes. No seed is dropped.
 Each episode seed fixes arrivals, qualities, noise, departures and acceptance draws per
 candidate, so every policy meets the same candidates: all comparisons are paired by episode.
 
@@ -284,25 +284,23 @@ candidate, so every policy meets the same candidates: all comparisons are paired
 episodes; the unit of analysis is the training seed. For a comparison we take the 95\% bootstrap
 interval of the difference, paired by episode, and a margin of 2\% of the comparator's payoff. If the
 interval lies inside the margin the verdict is \emph{equivalent}; otherwise, if it lies above
-zero, \emph{better}; below zero, \emph{worse}; anything else is \emph{inconclusive}. We report interquartile means over
-seeds~\citep{agarwal2021}, Welch's test alongside, and a multiplicity correction over the
-primary comparisons. The primary comparison is PPO against the best tuned rule at $h_0 = 0.05$.
+zero, \emph{better}; below zero, \emph{worse}; anything else is \emph{inconclusive}. We report
+interquartile means over seeds~\citep{agarwal2021}. The primary comparison is PPO against the
+best tuned rule at $h_0 = 0.05$.
 Eighteen points where this wording allowed more than one reading were fixed on 25~November,
 before anything was scored: among them, the bootstrap redraws seeds and episodes, each actor
 gets its own verdict, and the three primary comparisons use Bonferroni intervals (98.33\%).
 
-\textbf{Budgets and runs.} Rules and agents get the same tuning budget of 40 configurations:
-40 parameter vectors per rule family, estimate and setting, and 40 hyperparameter configurations
-per actor, so PPO never gets less than its comparator. The index-structured actor trains for 3
-million steps and the other two for 10 million, lengths fixed in advance by a doubling test (supplement).
-Every run logs payoff, policy loss, value loss, entropy, approximate KL divergence and clip
+\textbf{Budgets and runs.} Rules and agents get the same tuning budget, 40 configurations per
+rule family and per actor. The index-structured actor trains for 3
+million steps and the other two for 10 million, lengths fixed in advance, and every run logs
+payoff, policy loss, value loss, entropy, approximate KL divergence and clip
 fraction. The 360 final runs train each actor at seven settings (the small instance, no
 pressure, four poaching levels, calibrated) with the survival-aware estimate, and at the primary
 setting also with the naive estimate (H4b), 15 seeds each; 30 ablation runs change one thing at
 a time from the frozen index-structured configuration at the primary setting, three seeds each.
 Six departures from the registered plan are recorded; none changes a hypothesis, a margin or a
-seed list. The supplement gives the tuning procedure, the run list, the known-answer tests and
-the departures.
+seed list. The supplement gives the details of all four.
 
 % ---------------------------------------------------------------------------------------------
 \section{Results}
