@@ -539,24 +539,23 @@ actor's deficit.
 \section{Limitations and Conclusion}
 \label{sec:conclusion}
 Three of seven hypotheses hold as registered (H1a, H2b, H4a), H2a holds for two actors of
-three, and H1b, H3 and H4b do not hold. \textbf{RQ1}: tuned rules reach 96\% of the exact
-optimum and 88 to 92\% of a loose bound. \textbf{RQ2}: PPO comes within 2\% of the optimum on
+three, and H1b, H3 and H4b do not hold. Tuned rules come close to the exact optimum and to a
+loose bound (RQ1). PPO comes within the margin of the optimum on
 the small instance, reliably for two actors, and ties the best rule at the primary setting; it
-does not beat it, and only the pooled actor holds the tie at every setting. \textbf{RQ3}: not
-answered as posed. The unrestricted actor never leads the index-structured one at the
-registered training lengths, at which neither had plateaued on the full problem; the evidence
-we have points to pool awareness mattering most
-without poaching. \textbf{RQ4}: the correction raises a fixed rule's payoff, shrinks when the
-rule is retuned, and is not needed by an agent that observes the days waited. For this
+does not beat it, and only the pooled actor holds the tie at every setting (RQ2). RQ3 is not
+answered as posed: the unrestricted actor never leads the index-structured one at the
+registered training lengths, at which the plateau test still reported change for both, and the
+evidence we have points to pool awareness mattering most without poaching. The correction
+raises a fixed rule's payoff, shrinks when the
+rule is retuned, and is not needed by an agent that observes the days waited (RQ4). For this
 problem a well-built rule left little for reinforcement learning to add, and symmetry in the
 actor mattered more than either of our two ideas.
 
 \textbf{Limitations.} The results are for one simulator. Verdicts on the index-structured and
 unrestricted actors hold at the registered training lengths (3 and 10 million steps), at which
-those actors had not plateaued outside the small instance. The registered test shows a late
-rise for the unrestricted actor; in an exploratory test twice the budget added nothing at
-$h_0 = 0.05$ and $0.04$ at $h_0 = 0$ (95\% interval $-0.02$ to $+0.11$), so a modest gain from
-longer training at $h_0 = 0$ cannot be ruled out. Hyperparameters were tuned at one setting;
+the plateau test still reported change outside the small instance; the exploratory doubling test
+(interval under H3) does not rule out a modest gain from longer training at $h_0 = 0$.
+Hyperparameters were tuned at one setting;
 ablations have three seeds. The quality slope, the exponential forms and the interview cost are not calibrated.
 The exact optimum is known only on a small instance, and the upper bound is loose, so the
 distance to the bound overstates what is left to gain. The calibrated scenario matches published
@@ -566,11 +565,10 @@ quantitative predictions about hiring practice.
 
 % ---------------------------------------------------------------------------------------------
 \section*{Reproducibility}
-Code, configurations, the pre-registration and every run's logs are at
-\url{https://github.com/EliasHaddad00/Hiring_RL_Research} (tag \texttt{preregistration}). Trained
-models are attached to the release \texttt{final-models} and verified by checksum after
-download. The script \texttt{make\_figures.py} regenerates every table and figure from saved results.
-\pending{tag of the submitted version.}
+Code, configurations, the pre-registration, every run's logs and the script that regenerates
+every table and figure are at \url{https://github.com/EliasHaddad00/Hiring_RL_Research} (tag
+\texttt{preregistration}). Trained models are attached to the release \texttt{final-models} and
+verified by checksum. \pending{tag of the submitted version.}
 
 \bibliography{references}
 \bibliographystyle{icml2026}
