@@ -60,23 +60,19 @@
 \begin{abstract}
   An employer who interviews a candidate learns more about them, but gives competitors another
   day to hire them, and the strongest candidates are the first to go. We study this race in a
-  simulator of our own: roles to fill before a deadline, candidates with hidden quality and noisy
-  resumes, costly interviews whose results arrive the next day, poaching that rises with quality,
-  and offers that are declined more often the longer a candidate has waited. Before training any
-  agent we build three yardsticks: tuned decision rules, the exact optimum of a small instance, and
-  a Lagrangian upper bound on the full problem. We then test two ideas with masked proximal policy
-  optimization (PPO): an actor that scores every candidate with one shared network, and a quality
-  estimate corrected for the fact that the candidates still available are a weaker group.
-  Hypotheses, margins, seeds and the decision rule were fixed in a tagged pre-registration before
-  the final runs. On the small instance the best tuned rule earns 96.3\% of the exact optimum.
-  On the full problem it earns 88 to 92\% of the bound. The agents come within 2\% of the
-  optimum on the small instance, reliably for two actors of three, and at the primary setting all
-  three tie the best rule inside the pre-registered 2\% margin; none beats it. Against our
-  prediction, the unrestricted actor never leads the index-structured one at the registered
-  training lengths, at which neither had plateaued on the full problem; an exploratory test at
-  twice the length does not rule out a modest further gain. The
-  corrected estimate raises the payoff of a fixed rule, but an agent that observes how long a
-  candidate has waited does as well without it. Of seven hypotheses three hold, one holds for two
+  simulator of our own: roles to fill before a deadline, hidden quality, costly interviews whose
+  results arrive the next day, poaching that rises with quality, and offers that are declined
+  more often the longer a candidate has waited. Before training any agent we build three
+  yardsticks: tuned decision rules, the exact optimum of a small instance, and a Lagrangian upper
+  bound on the full problem. With masked proximal policy optimization (PPO) we then test an actor
+  that scores every candidate with one shared network, and a quality estimate corrected for the
+  fact that the candidates still available are a weaker group, under a pre-registration tagged
+  before the final runs. The best tuned rule earns 96.3\% of the exact optimum on the small
+  instance and 88 to 92\% of the bound on the full problem. The agents come within 2\% of the
+  optimum, reliably for two actors of three, and all three tie the best rule at the primary
+  setting; none beats it. At the registered training lengths the unrestricted actor never leads
+  the index-structured one, and the corrected estimate helps a fixed rule but not an agent that
+  observes how long a candidate has waited. Of seven hypotheses three hold, one holds for two
   actors of three, and three do not.
 \end{abstract}
 
