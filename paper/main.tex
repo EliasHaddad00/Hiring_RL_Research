@@ -192,22 +192,18 @@ for every learned agent.
 
 \subsection{Survival-aware estimate}
 \label{sec:belief}
-After the resume score $x$ and $n$ interview scores $y_1, \dots, y_n$, the usual (``naive'')
-posterior of a candidate's quality is Gaussian with
-\begin{equation}
-  s_n^2 = \Bigl(1 + \tfrac{1}{\sigma_R^2} + \tfrac{n}{\sigma_I^2}\Bigr)^{-1}, \quad
-  \mu_n = s_n^2 \Bigl(\tfrac{x}{\sigma_R^2} + \tfrac{1}{\sigma_I^2}\textstyle\sum_j y_j\Bigr).
-  \label{eq:naive}
-\end{equation}
-It ignores that the candidate is still available. A candidate who is still available after $d$
-nights of poaching has the posterior
+After the resume score $x$ and $n$ interview scores $y_j$, the usual (``naive'') posterior of a
+candidate's quality is Gaussian with variance
+$s_n^2 = (1 + 1/\sigma_R^2 + n/\sigma_I^2)^{-1}$ and mean
+$\mu_n = s_n^2 (x/\sigma_R^2 + \sum_j y_j/\sigma_I^2)$. It ignores that the candidate is still
+available. After $d$ nights of poaching the posterior is
 \begin{equation}
   p(q \mid x, y_{1:n}, d) \;\propto\;
   \mathcal{N}(q;\, \mu_n, s_n^2)\,\bigl(1 - h(q)\bigr)^{d},
   \label{eq:survival}
 \end{equation}
-whose mean $\hat q(\mu_n, n, d)$ is the \emph{survival-aware} estimate, a one-dimensional
-integral that we compute by Gauss--Hermite quadrature. The correction is not small: under the stress noise
+whose mean, computed by Gauss--Hermite quadrature, is the \emph{survival-aware} estimate. The
+correction is not small: under the stress noise
 levels, a candidate with a resume-only naive estimate of 1.0 who is still available after seven
 days has a survival-aware estimate of 0.88, 0.72 and 0.48 at $h_0 = 0.02$, $0.05$ and $0.10$.
 The observation always contains the days waited, so an agent given the naive estimate could in
@@ -216,54 +212,46 @@ principle learn the correction itself; hypothesis H4b tests whether supplying it
 \subsection{Agents}
 \label{sec:agents}
 All agents are trained with proximal policy optimization with action masking and share the same
-critic, a fully connected network on the whole observation. They differ only in the actor. Write $x_i$ for the features of shown candidate $i$ and $g$ for the firm's
-features.
-
-\textbf{Unrestricted actor.} A fully connected network maps the whole observation to the
-$2N + 1$ action scores. It can represent any interaction between candidates.
-
-\textbf{Index-structured actor.} One network $f_\theta$, shared by all candidates, maps
-$(x_i, g)$ to two scores, one for interviewing and one for making an offer to candidate $i$. A
-second small network maps $g$ alone to the score for ending the day. The score of one candidate
-therefore cannot depend on any other candidate. Because $g$ contains the clock and the roles
-left, this is a time- and state-dependent priority rule, richer than a static index.
-
-\textbf{Pooled actor.} As the index-structured actor, but every candidate's input, and the
-end-day input, also carries a summary of the pool: the mean over the present candidates of a
-learned embedding of $(x_i, g)$, and the number present. Weights are still shared. This actor
-differs from the index-structured one only in pool awareness and from the unrestricted one only
-in symmetry, which separates the two possible reasons for a gap between them.
-
-Agents are scored by their most probable valid action (greedy), both for the learning curves and
-for final scoring. The reward is the unshaped payoff.
+critic, a fully connected network on the whole observation; they differ only in the actor. Write
+$x_i$ for the features of shown candidate $i$ and $g$ for the firm's features. The
+\emph{unrestricted} actor is a fully connected network from the whole observation to the
+$2N + 1$ action scores; it can represent any interaction between candidates. In the
+\emph{index-structured} actor one network, shared by all candidates, maps $(x_i, g)$ to the
+scores for interviewing and for making an offer to candidate $i$, and a second maps $g$ alone to
+the score for ending the day. The score of one candidate therefore cannot depend on any other
+candidate; because $g$ contains the clock and the roles left, this is a time- and
+state-dependent priority rule, richer than a static index. The \emph{pooled} actor is the
+index-structured one whose inputs also carry a summary of the pool: the mean over the present
+candidates of a learned embedding of $(x_i, g)$, and the number present. It differs from the
+index-structured actor only in pool awareness and from the unrestricted one only in symmetry,
+which separates the two possible reasons for a gap between them. Agents are scored by their most
+probable valid action (greedy), in the learning curves and in final scoring; the reward is the
+unshaped payoff.
 
 \subsection{Yardsticks}
 \label{sec:yardsticks}
-\textbf{Rules.} Four families of threshold rules of growing flexibility act on a quality
-estimate $e$: a \emph{static bar} (offer if $e$ exceeds a constant); a \emph{falling bar} that
+\textbf{Rules.} Four families of threshold rules, each containing the ones before it, act on a
+quality estimate: a \emph{static bar}; a \emph{falling bar} that
 decreases with time and with the number of open roles; a \emph{one-interview} rule that
 interviews candidates above a lower bar and offers after the result; and a rule with \emph{up to
-two interviews}. Each family contains the ones before it. The fifth rule, the
-\emph{price-directed} rule, comes
-from the bound below. It is an index policy in the sense of \citet{brown2020}, with one
-difference of ours: at every decision it recomputes the price of a hire that the relaxation
-would charge in the current state, and then lets each candidate take its own best action at that
-price, offers first. It has two tuned parameters, a multiplier on that price and a price per interview.
-Every rule exists in two versions, using the naive or the survival-aware estimate.
+two interviews}. The fifth, the \emph{price-directed} rule, is an index policy in the sense of
+\citet{brown2020}, with one difference of ours: at every decision it recomputes the price of a
+hire that the relaxation below would charge in the current state, and lets each candidate take
+its own best action at that price, offers first. It has two tuned parameters, a multiplier on
+that price and a price per interview. Every rule exists in two versions, using the naive or the
+survival-aware estimate.
 
-\textbf{Exact optimum on the small instance.} A candidate's state is its resume bin, its
-interview outcome counts and its days waited. Backward induction over the day and the pool gives the
-optimal expected payoff, $0.6333$. The same backward pass with a trained agent's greedy action in
-place of the maximum gives that agent's expected payoff exactly, with no sampling, which is how
-agents are scored on this instance.
+\textbf{Exact optimum on the small instance.} Backward induction over the day and the pool of
+candidate states gives the optimal expected payoff, $0.6333$. The same backward pass with a
+trained agent's greedy action in place of the maximum gives that agent's expected payoff
+exactly, with no sampling, which is how agents are scored on this instance.
 
 \textbf{Upper bound on the full problem.} Two constraints tie candidates together: at most $m$
 hires, and at most $K$ interviews per day. Following the Lagrangian relaxation of
 \citet{brown2020}, we charge a price per hire and a price per interview and drop both
 constraints. Every policy of the real problem earns at least as much in the priced problem,
 which splits into independent one-candidate problems; its optimal value, minimised over the two
-prices, is therefore a valid upper bound on the optimal payoff (formula and one-candidate
-problem in the supplement).
+prices, is therefore a valid upper bound on the optimal payoff (formula in the supplement).
 The bound may be far from tight. On the small instance, where the optimum is known exactly, the
 bound is 0.862 against an optimum of 0.633, that is 36\% above it. The distance between the best
 policy and the bound on the full problem may therefore be mostly slack in the bound rather than
