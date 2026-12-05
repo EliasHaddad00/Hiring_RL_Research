@@ -102,7 +102,7 @@ def main():
     fig.savefig(out / "figures" / "curves.pdf")
 
     groups = [(g, label) for g, label in GROUPS if any((root / g).glob("*/run.json"))] or [GROUPS[4]]
-    fig, grid = plt.subplots(len(groups), 6, figsize=(7.0, 1.15 * len(groups) + 0.3), squeeze=False)
+    fig, grid = plt.subplots(len(groups), 6, figsize=(7.0, 1.08 * len(groups) + 0.3), squeeze=False)
     for row, (group, label) in zip(grid, groups):
         draw(row, root, group, PANELS)
         row[2].set_yscale("log")
