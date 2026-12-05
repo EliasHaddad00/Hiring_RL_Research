@@ -85,27 +85,24 @@ candidate, but its result arrives a day later, and in that day the candidate may
 job. The strongest candidates are the likeliest to go, and a candidate who has waited is more
 likely to turn an offer down.
 
-Close relatives of this problem are well understood: Pandora's problem prices costly
-inspection, and Lagrangian relaxation gives index policies and upper bounds when many items
-compete for a few selections (\cref{sec:related}). None of these covers departures that depend
-on hidden quality together with delayed interview results, declining acceptance and several
-roles, so the optimal policy of our problem is unknown. That makes it a natural test for
-reinforcement learning, and an easy one to over-read: a learned policy that beats a weak rule
-shows little. We therefore build the yardsticks first and judge every agent against them.
+Close relatives of this problem are well understood (\cref{sec:related}), but none covers
+departures that depend on hidden quality together with delayed interview results, declining
+acceptance and several roles, so the optimal policy of our problem is unknown. That makes it a
+natural test for reinforcement learning, and an easy one to over-read: a learned policy that
+beats a weak rule shows little. We therefore build the yardsticks first and judge every agent
+against them.
 
-We ask four questions. \textbf{RQ1}: how close do simple, tuned rules get to the best achievable
-payoff? \textbf{RQ2}: does a learned policy reach the optimum where it can be computed, and match
-or beat the best rule on the full problem? \textbf{RQ3}: is a policy that scores each candidate
-separately (index-structured) enough once candidates can leave? \textbf{RQ4}: does correcting
-the quality estimate for survival change decisions and payoff?
+We ask how close simple, tuned rules get to the best achievable payoff (\textbf{RQ1}); whether a
+learned policy reaches the optimum where it can be computed, and matches or beats the best rule
+on the full problem (\textbf{RQ2}); whether a policy that scores each candidate separately
+(index-structured) is enough once candidates can leave (\textbf{RQ3}); and whether correcting
+the quality estimate for survival changes decisions and payoff (\textbf{RQ4}).
 
-We contribute a simulator in which rules and learned agents act through the same interface
-(\cref{sec:problem}); three yardsticks built before any agent was trained: tuned rules, the
-exact optimum of a small instance, and a Lagrangian upper bound (\cref{sec:yardsticks}); three
-actors that separate the effect of symmetry from that of pool awareness, and a survival-aware
-estimate (\cref{sec:methods}); and a pre-registered comparison with equal tuning budgets and a
-2\% equivalence margin (\cref{sec:protocol}). We wrote down in advance that the agents would
-most likely tie the best rule; a tie is a planned outcome here, not a failure.
+We contribute a simulator in which rules and learned agents act through the same interface;
+three yardsticks built before any agent was trained; three actors that separate the effect of
+symmetry from that of pool awareness, and a survival-aware estimate; and a pre-registered
+comparison with equal tuning budgets and a 2\% equivalence margin. We wrote down in advance that
+the agents would most likely tie the best rule; a tie is a planned outcome here, not a failure.
 
 % ---------------------------------------------------------------------------------------------
 \section{Background and Related Work}
