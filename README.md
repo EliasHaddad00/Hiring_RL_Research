@@ -4,16 +4,133 @@ Final project for Columbia ELEN E6885 (reinforcement learning), due Dec 16, 2026
 hiring problem (fill 3 roles in 60 days while stronger candidates are poached faster), solved with
 MaskablePPO and compared against tuned rules, an exact optimum on a small instance, and an upper bound.
 
-Status: gates G1 (simulator trusted) and G2 (yardsticks built, first agents trained) passed; see
-`results/g1/G1_STATUS.md` and `results/g2/G2_STATUS.md`. Gate G3 passed (configurations frozen,
-pre-registration tagged, all 360 main final runs trained). Every run and rule is scored on the evaluation
-episodes and the decision rule is applied (`results/final/verdicts.txt`); the paper's results section is drafted from them.
+**The project is complete.** The submitted version is the tag `final-submission`. The report is
+`paper/main.pdf` (source `paper/main.tex`), and the verdict on each hypothesis is in
+`results/final/verdicts.txt`. To check the results yourself, follow the next section; it needs no other file.
 
-## Where the project stands (Dec 5, 2026)
+## Reproduce the results
 
-Working towards gate G4 (Dec 9): every run evaluated, every decision rule applied, figures regenerate with one command.
+About 20 minutes and 6 GB of disk. You need Git and Python 3.13 (**not 3.12.0**, see [Install](#install)).
+Run every command from the repository folder. Where two forms are given, the first is for Windows and the
+second for Linux or macOS.
+
+1. **Clone the submitted version.**
+
+   ```
+   git clone https://github.com/EliasHaddad00/Hiring_RL_Research.git
+   cd Hiring_RL_Research
+   git checkout final-submission
+   ```
+
+2. **Create the environment with Python 3.13, named explicitly, and install the pinned packages.**
+   Plain `python -m venv` would use whatever `python` is on the machine. Details and a fallback are under
+   [Install](#install).
+
+   ```
+   py -3.13 -m venv .venv
+   .venv\Scripts\python.exe -m pip install -r requirements.lock --extra-index-url https://download.pytorch.org/whl/cpu
+   ```
+
+   ```
+   python3.13 -m venv .venv
+   .venv/bin/python -m pip install -r requirements.lock --extra-index-url https://download.pytorch.org/whl/cpu
+   ```
+
+3. **Download the trained models and verify them** (about 1.8 GB from the GitHub Release `final-models`;
+   no sign-in needed). Expected last line: "780 of 780 models verified, 9 zip(s) listed".
+
+   ```
+   .venv\Scripts\python.exe experiments/scripts/fetch_models.py
+   ```
+
+   ```
+   .venv/bin/python experiments/scripts/fetch_models.py
+   ```
+
+4. **Run the tests**, fast then slow. Expected summary lines: "289 passed, 18 deselected" and
+   "18 passed, 289 deselected". A few minutes each (3.5 and 2.7 minutes in the clean-clone run).
+
+   ```
+   .venv\Scripts\python.exe -m pytest experiments/tests
+   .venv\Scripts\python.exe -m pytest experiments/tests -m slow
+   ```
+
+   ```
+   .venv/bin/python -m pytest experiments/tests
+   .venv/bin/python -m pytest experiments/tests -m slow
+   ```
+
+5. **Regenerate every table and figure of the paper** from the saved results (half a minute; plays no
+   episode). Expected: `git status` shows no change in `paper/tables/`. The two figure files
+   (`paper/figures/curves.pdf`, `curves_all.pdf`) are listed as modified, but differ only in their embedded
+   creation date; `git checkout paper/figures` puts the committed files back.
+
+   ```
+   .venv\Scripts\python.exe experiments/analysis/make_figures.py
+   ```
+
+   ```
+   .venv/bin/python experiments/analysis/make_figures.py
+   ```
+
+6. **Apply the pre-registered decision rule again.** This reads only the saved per-episode scores in
+   `results/final/`, plays no episode and needs no flag. It rewrites `results/final/verdicts.txt` and
+   `verdicts.json` in place with identical content. Expected: `git status` shows no change in `results/`.
+
+   ```
+   .venv\Scripts\python.exe experiments/scripts/apply_decision_rule.py
+   ```
+
+   ```
+   .venv/bin/python experiments/scripts/apply_decision_rule.py
+   ```
+
+7. **Build the paper**: see [Build the paper](#build-the-paper) (needs LaTeX; the built report is already
+   in the repository as `paper/main.pdf`).
+
+**What this does and does not rerun.** Training (about 870 run-hours) and scoring (19 hours) are not rerun.
+Their logs, curves and per-episode scores are in `results/`, and the models are tied to those numbers by the
+780 checksums in `results/final/model_checksums.sha256`, which step 3 verifies. Two optional checks work on
+the models themselves: `experiments/scripts/exact_values.py --runs results/final/small_survival` (exact value
+of the 45 small-instance agents, to compare with each run's saved `exact.json`) and
+`experiments/scripts/check_plateau_checkpoints.py <runs folder>` (plateau test from the saved models). Both
+write new files into `results/` (next to the runs folder, and into `results/g2/`), so run them in a copy of
+the clone. Both print a line "Tuning seeds ... not a reported result"; that line is a fixed label and is
+printed for final-seed models too.
+
+> **Do not run `score_final.py`.** It is the one-time scoring on the locked evaluation episodes (19 hours).
+> It was run once, on Nov 30, and is kept for the record only.
+
+This procedure was run from a clean clone on Dec 6, 2026 (Windows 11, Python 3.13.17): every step passed
+and every compared value was identical.
+
+## Build the paper
+
+You need a LaTeX distribution with `latexmk`, and Perl, which `latexmk` needs (on Windows: MiKTeX plus a
+Perl such as the one shipped with Git for Windows). The ICML 2026 style files are not in the repository;
+the first command downloads them into `paper/`.
+
+```
+.venv\Scripts\python.exe experiments/scripts/paper_setup.py
+cd paper
+latexmk -pdf main.tex
+```
+
+On Linux or macOS the first line is `.venv/bin/python experiments/scripts/paper_setup.py`.
+
+Expected: `paper/main.pdf` with 11 pages; the body ends on page 5 and the references start on page 6.
+The committed `paper/main.pdf` is the submitted report. A rebuild overwrites it and should match it in
+text (compare with `pdftotext`, for example); the file itself differs in its embedded dates, so
+`git status` lists it as modified.
+
+## Where the project stands (Dec 6, 2026)
+
+All four gates are passed and nothing is waiting. G1 (simulator trusted) and G2 (yardsticks built, first
+agents trained): `results/g1/G1_STATUS.md` and `results/g2/G2_STATUS.md`. G3: configurations frozen,
+pre-registration tagged, final seeds launched. G4: every run evaluated, every decision rule applied, figures regenerate with one command.
 All training is finished: the 360 main runs (Nov 28) and the 30 ablation runs (Nov 30). The code freeze has ended.
-Scoring on the evaluation episodes and the verdicts are done (Dec 1). The paper's results are drafted (Dec 1). The body of the paper is cut to the 5-page limit (Dec 5, merged; wording and bibliography changes from the outside source check of Dec 5 in review, pull request `paper-source-check`): 7.3 pages before, 6.7 after the first pass, 4.9 after the second; after the source-check wording the body ends three lines above the bottom of page 5 and the references start on page 6. Slack is those three lines, so any added sentence must be paid for with a removed one.
+Scoring on the evaluation episodes and the verdicts are done (Dec 1). The paper is finished. Its body is cut to the 5-page limit (Dec 5, merged, with the wording and bibliography changes from the outside source check of Dec 5, pull request `paper-source-check`): 7.3 pages before, 6.7 after the first pass, 4.9 after the second; after the source-check wording the body ends three lines above the bottom of page 5 and the references start on page 6. Slack is those three lines, so any added sentence must be paid for with a removed one.
+The clean-clone reproduction (planned for Dec 14) was run on Dec 6: every step passed and every compared value was identical (last row of the table).
 Plateau follow-up (Dec 3, exploratory, changes no verdict): the doubling test repeated with the frozen configuration 8 on tuning seeds. From 10 to 20 million steps the unrestricted actor gains +0.041 (-0.018 to +0.114, inconclusive) at h0 = 0 and +0.000 (flat) at h0 = 0.05, and stays 0.18 and 0.06 below the pooled actor (`results/exploratory/doubling_c08.txt`; `PREREGISTRATION.md`, "Notes recorded after scoring").
 Read `CLAUDE.md` first (binding rules), then `PREREGISTRATION.md` and `results/g2/README.md` (index of every result file).
 
@@ -34,9 +151,10 @@ Read `CLAUDE.md` first (binding rules), then `PREREGISTRATION.md` and `results/g
 | Scoring (gate G4) | Done. The evaluation pool was opened once, on the owner's word (Nov 30): 1,777 items (390 runs, every tuned rule) on the 10,000 evaluation episodes, one pass, no failure, nothing rescored. Scoring took 19 hours (09:34 Nov 30 to 04:28 Dec 1) against the 6.5 hour estimate (the owner's figure; the estimate given at the launch was 15 to 26 hours) | `results/final/score_log.txt` |
 | Verdicts | Done Dec 1 with `apply_decision_rule.py`, as registered, no file changed. H1a holds; H1b does not hold; H2a holds for the pooled and unrestricted actors, not for the index actor; H2b holds for all three actors (equivalent to the best rule); H3 does not hold; H4a holds; H4b does not hold (payoffs equivalent, no gain in speed) | `results/final/verdicts.txt`, `verdicts.json` |
 | Tables and figures | Regenerated Dec 1 from the evaluation scores (`make_figures.py`) | `paper/tables/`, `paper/figures/` |
-| Paper results | Drafted Dec 1 from the verdicts; plateau wording and the exploratory doubling test added Dec 3. Body cut to the limit in two passes (Dec 4 and 5): it ends 4.9 pages in; merged. Author block, contribution statement and tag name filled in (merged). Four wording changes and the bibliography corrections from the outside source check of Dec 5 (`notes/research_notes/Paper front matter sources/source_check_2026-12-05.md`): in review (pull request `paper-source-check`). What left the verdict paragraphs is in the supplement, "Detail behind the verdicts" | `paper/main.tex` |
+| Paper results | Drafted Dec 1 from the verdicts; plateau wording and the exploratory doubling test added Dec 3. Body cut to the limit in two passes (Dec 4 and 5): it ends 4.9 pages in; merged. Author block, contribution statement and tag name filled in (merged). Four wording changes and the bibliography corrections from the outside source check of Dec 5 (`notes/research_notes/Paper front matter sources/source_check_2026-12-05.md`): merged Dec 5 (pull request `paper-source-check`). What left the verdict paragraphs is in the supplement, "Detail behind the verdicts" | `paper/main.tex` |
 | Exploratory doubling test of configuration 8 | Done Dec 3 (18 runs, tuning seeds 101 to 103, development episodes; not a registered test) | `results/exploratory/doubling_c08.txt`, `experiments/scripts/check_doubling_c08.py` |
-| Final state before submission | Tables and figures regenerate unchanged (`make_figures.py`, checked Dec 5). The tag `final-submission` marks the submitted version. What remains: the clean-clone reproduction of Dec 14 | `notes/commit_ids_2026-12-06.md` |
+| Final state before submission | Tables and figures regenerate unchanged (`make_figures.py`, checked Dec 5). The tag `final-submission` marks the submitted version. What remains: the submission itself on Dec 16 | `notes/commit_ids_2026-12-06.md` |
+| Clean-clone reproduction | Done Dec 6 (planned for Dec 14), by an independent agent acting as the grader, on Windows 11 with Python 3.13.17. Anonymous clone; pinned install, all 33 packages equal to `requirements.lock`; 780 of 780 models verified; 289 fast and 18 slow tests passed; `make_figures.py` left `paper/tables/` unchanged; `apply_decision_rule.py` reproduced `verdicts.txt` and `verdicts.json` byte for byte from the saved scores, without the evaluation pool; exact values of the 45 small-instance agents equal to their saved `exact.json`; PDF of 11 pages, body ending on page 5. About 20 minutes and 6 GB. Its caveats were about this README and are answered by the two sections above | "Reproduce the results", "Build the paper" |
 
 Rule tuning was corrected on Nov 20: each threshold family is also scored at the best vector of every
 family it contains (`PREREGISTRATION.md`, "Checks triggered before the tag"). The best rule is
@@ -47,7 +165,12 @@ unchanged at every setting. Corrected calibrated gaps between the two estimates:
 decision rule was open were decided on Nov 25, before any final run was scored
 (`experiments/configs/decision_rule.yaml`; recorded in `PREREGISTRATION.md`, Deviations).
 
-**Gate G4 pipeline (written Nov 21, tested on stand-in data only).** After the last final run, and on the owner's word:
+**How the final scoring was run (Nov 30 to Dec 1; do not rerun).** This block is history, not
+instructions. The first command opens the locked evaluation episodes and starts a 19-hour scoring run; it
+was run once, on the owner's word, and nothing is rescored. To check the results, use
+[Reproduce the results](#reproduce-the-results): the second and third command are safe to run again on the
+saved scores, the first is not. The pipeline was written on Nov 21 and tested on stand-in data before the
+one real run:
 
 ```
 python experiments/scripts/score_final.py --allow-evaluation-pool    # every run and rule on the evaluation episodes; resumes if interrupted
@@ -68,7 +191,7 @@ the 30 ablation runs (Nov 21).
 (`.gitignore`) and are attached to the GitHub Release `final-models`; every other file of a run is committed.
 The tuning models already in the repository stay.
 
-**Still locked:** the evaluation episode pool (`hiring/config.py`); it is opened only for the final paired evaluation, on the owner's word. Final training seeds 1001 to 1015 are used only by `final_runs.py`.
+**Still locked:** the evaluation episode pool (`hiring/config.py`). It was opened once, on Nov 30, for the final paired evaluation, on the owner's word, and stays locked. Final training seeds 1001 to 1015 are used only by `final_runs.py`.
 Search models (`results/g3/ppo_tuning/search/**/model*.zip`) are kept locally only, by decision.
 
 ## Install
@@ -79,17 +202,19 @@ tests fail there.
 The supported install is the CPU build of PyTorch from the PyTorch index:
 
 ```
-python -m venv .venv
+py -3.13 -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.lock --extra-index-url https://download.pytorch.org/whl/cpu
 ```
 
-On Linux or macOS use `.venv/bin/python`. The lockfile pins `torch==2.15.0+cpu`, which exists only
+Name the version when creating the environment: plain `python -m venv .venv` uses whatever `python` is
+on the machine, and if that is 3.12.0 it builds the one unsupported environment without a warning.
+On Linux or macOS use `python3.13 -m venv .venv` and then `.venv/bin/python`. The lockfile pins `torch==2.15.0+cpu`, which exists only
 on that index, so the `--extra-index-url` part is required. If the PyTorch index is not reachable,
 this fallback takes torch 2.15.0 from PyPI instead. It pins only the RL libraries and torch, so
 other packages may differ from the lockfile; it is not the build the results were produced with:
 
 ```
-python -m pip install -r requirements.txt torch==2.15.0
+.venv\Scripts\python.exe -m pip install -r requirements.txt torch==2.15.0
 ```
 
 ## Trained models (the step after cloning and installing)
@@ -102,11 +227,11 @@ one zip per setting. Download them and check every file against the checksums ke
 .venv\Scripts\python.exe experiments/scripts/fetch_models.py
 ```
 
-It unpacks the models into `results/final/<setting>/<actor>_s<seed>/` and ends with
+(Linux or macOS: `.venv/bin/python experiments/scripts/fetch_models.py`.) It unpacks the models into `results/final/<setting>/<actor>_s<seed>/` and ends with
 "N of N models verified"; any missing or differing file is listed and the exit code is 1.
 `--verify-only` re-checks the files on disk without downloading. Everything else from the final
-runs (logs, curves, `run.json`) is already in the clone. The clean-clone reproduction of Dec 14
-includes this step: clone, install, fetch and verify the models, then regenerate the results.
+runs (logs, curves, `run.json`) is already in the clone. The clean-clone reproduction of Dec 6
+included this step: clone, install, fetch and verify the models, then regenerate the results.
 
 For the owner, after a setting finishes: `python experiments/scripts/pack_models.py` writes
 `results/final/release/models_<setting>.zip`, prints the files to upload to the Release, and
@@ -114,10 +239,15 @@ updates the checksum file, which is then committed.
 
 ## Run
 
+In this table `python` means the environment's interpreter: `.venv\Scripts\python.exe` on Windows,
+`.venv/bin/python` on Linux or macOS. To check the submitted results, use
+[Reproduce the results](#reproduce-the-results); the commands below are the project's working record, and
+some of them train, write into `results/` or need the owner's word.
+
 | Command | What it does |
 | --- | --- |
-| `python -m pytest experiments/tests` | Fast tests, about 2 minutes |
-| `python -m pytest experiments/tests -m slow` | Replay of the earlier simulator and a 40,000-episode check, about 3 minutes |
+| `python -m pytest experiments/tests` | Fast tests, a few minutes (3.5 in the clean-clone run) |
+| `python -m pytest experiments/tests -m slow` | Replay of the earlier simulator and a 40,000-episode check, a few minutes (2.7 in the clean-clone run) |
 | `make g1` | All gate G1 checks; each writes to `results/g1/` |
 | `python experiments/scripts/evaluate.py --help` | Run one policy on a fixed pool of episodes |
 | `python experiments/scripts/train.py --config ppo_stress --actor index --seed 101 --out results/g2/ppo_stress` | Train one PPO agent (several actors and seeds run in parallel) |
@@ -140,4 +270,4 @@ Without `make`, run the scripts listed under `g1` in the `Makefile` one by one.
 
 `experiments/` holds the code (`hiring/` simulator, belief, rules, exact solver; `scripts/`; `tests/`;
 `configs/`). `results/` holds outputs. `context/` holds the plan and proposal, `notes/` the reading
-notes, `PREREGISTRATION.md` the draft pre-registration. `CLAUDE.md` records the working conventions.
+notes, `PREREGISTRATION.md` the pre-registration (tagged `preregistration`), `paper/` the report. `CLAUDE.md` records the working conventions.
