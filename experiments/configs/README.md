@@ -30,7 +30,7 @@ source itself on Nov 20 (table "Sources opened" below); the BibTeX entries are i
 | --- | --- | --- |
 | SHRM 2025, "2025 Recruiting Executives Benchmarking" (data brief) | Median time to fill at organisations with 5,000 or more employees: 61 days nonexecutive, 60 days executive. 2,371 members responded, Jan 9 to Mar 3, 2025, unweighted | PDF downloaded, text searched |
 | Gem 2025, "2025 Recruiting Benchmarks Report" | Offer-to-hire 81% (2021) and 84% (2024); by department in 2024, lowest Engineering 76%, highest Customer Service/Support 90%. Interviews per hire 20 in 2024 against 14 in 2021. Over 140 million applicants, 1.3 million hires, Jan 2021 to Dec 2024 | PDF downloaded, text searched |
-| Ashby, "Offer Acceptance Rates" (Talent Trends Report) | Offer acceptance 77% (2021), 76% (2022), 81% (2023), 78% over the period; 73% technical, 84% business roles. 230K offers, Jan 2021 to Mar 2024 | Web page fetched, text searched |
+| Ashby, "Offer Acceptance Rates" (Talent Trends Report) | Offer acceptance 77% (2021), 76% (2022), 81% (2023), 78% over the period; 73% technical, 84% business roles. 230K applications that reached the offer stage, Jan 2021 to Mar 2024 | Web page fetched, text searched |
 | Cronofy, "Candidate Expectations Report 2024" | 36% of candidates would disengage at the one-month mark and 12% at one week. 12,000 candidates, seven countries | Web page fetched, text searched |
 | Sackett, Zhang, Berry and Lievens (2023), Industrial and Organizational Psychology 16, 283 to 300 | Mean validity .42 for structured interviews and .38 for empirically keyed biodata (their 2022 estimates, Table 1 and text) | PDF downloaded, text searched |
 
