@@ -36,6 +36,7 @@ Read `CLAUDE.md` first (binding rules), then `PREREGISTRATION.md` and `results/g
 | Tables and figures | Regenerated Dec 1 from the evaluation scores (`make_figures.py`) | `paper/tables/`, `paper/figures/` |
 | Paper results | Drafted Dec 1 from the verdicts; plateau wording and the exploratory doubling test added Dec 3. Body cut to the limit in two passes (Dec 4 and 5): it ends 4.9 pages in; merged. Author block, contribution statement and tag name filled in (merged). Four wording changes and the bibliography corrections from the outside source check of Dec 5 (`notes/research_notes/Paper front matter sources/source_check_2026-12-05.md`): in review (pull request `paper-source-check`). What left the verdict paragraphs is in the supplement, "Detail behind the verdicts" | `paper/main.tex` |
 | Exploratory doubling test of configuration 8 | Done Dec 3 (18 runs, tuning seeds 101 to 103, development episodes; not a registered test) | `results/exploratory/doubling_c08.txt`, `experiments/scripts/check_doubling_c08.py` |
+| Final state before submission | Tables and figures regenerate unchanged (`make_figures.py`, checked Dec 5). The tag `final-submission` marks the submitted version. What remains: the clean-clone reproduction of Dec 14 | `notes/commit_ids_2026-12-06.md` |
 
 Rule tuning was corrected on Nov 20: each threshold family is also scored at the best vector of every
 family it contains (`PREREGISTRATION.md`, "Checks triggered before the tag"). The best rule is
