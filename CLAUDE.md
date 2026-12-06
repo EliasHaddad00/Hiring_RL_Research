@@ -35,8 +35,8 @@ experiments/   all code and configs
   hiring/      env.py, belief.py, rules.py, exact_dp.py, bounds.py, policies.py, seeding.py,
                config.py, pool.py, evaluation.py, training.py, tuning.py
   configs/     one file per experiment: hyperparameters, scenario, seed lists
-  scripts/     tune_rules.py, tune_ppo.py, train.py, evaluate.py, ablations.py, diagnose.py,
-               G1 checks, and reference/ (untouched-logic copy of the earlier simulator)
+  scripts/     tune_rules.py, tune_ppo.py, train.py, evaluate.py, final_runs.py (final runs and
+               ablations), score_final.py, apply_decision_rule.py, diagnose_throughput.py, G1 checks, and reference/ (untouched-logic copy of the earlier simulator)
   analysis/    one script per figure or table, reading only saved results
   tests/       simulator statistics, determinism, belief, exact values, bound checks, policy tests
 notes/         research papers and reading notes
@@ -54,7 +54,7 @@ Use the project environment: `.venv\Scripts\python.exe` (install with `pip insta
 
 Commands (fill in as they come to exist, and keep this list current):
 
-- Fast tests (about 2 minutes): `python -m pytest experiments/tests`
+- Fast tests (a few minutes: 3.5 on a fresh environment, Dec 6): `python -m pytest experiments/tests`
 - Slow tests (v3 replay, 40,000-episode Monte Carlo; about 3 minutes): `python -m pytest experiments/tests -m slow`
 - G1 checks, each writing to `results/g1/`: `python experiments/scripts/reproduce_rules.py`, `solve_small.py`, `measure_throughput.py`, `check_library.py`, `check_slot_view.py` (all five: `make g1`)
 - Run one policy on a fixed episode pool: `python experiments/scripts/evaluate.py --help` (rules, `--policy ppo --model ...`, `--policy exact`, `--paired-with`)
@@ -67,7 +67,7 @@ Commands (fill in as they come to exist, and keep this list current):
 - G3 checks: `search_medians.py` (median search score by value, `results/g3/search_medians.txt`), `exact_values.py --runs <folder>` (exact value of every small-instance agent in a folder, pass rule on the mean per actor)
 - Diagnostics: `check_plateau.py <runs folder>` (logged columns, plateau test on the curve), `check_plateau_checkpoints.py <runs folder>` (plateau test from `model_80.zip` and `model.zip` on 4,000 development episodes; the one that counts for runs made after Nov 15), `exact_values.py` (exact value of trained small-instance agents), `price_mistakes.py`, `copy_test.py`, `diagnose_throughput.py`
 - Exploratory doubling test of configuration 8 (Dec 2 to 3; not a registered test, changes no verdict): `check_doubling_c08.py` pairs the 10M and 20M runs in `results/exploratory/doubling_c08/` (unrestricted and pooled, seeds 101 to 103, h0 = 0 and 0.05; the 10M runs at h0 = 0.05 are the tuning finalists) on 4,000 development episodes and writes `results/exploratory/doubling_c08.{txt,json}`. Result: unrestricted +0.041 (-0.018 to +0.114, inconclusive) at h0 = 0 and +0.000 (flat) at h0 = 0.05; the gap to the pooled actor stays (0.18 and 0.06). The 80%-model test still says "changing" on the 20M runs, so its label reflects the learning-rate decay more than unfinished learning. Plan and result are in `PREREGISTRATION.md`, "Notes recorded after scoring (not deviations)". Quote these numbers as exploratory only.
-- Paper: `paper/main.tex`; style files are fetched locally (`paper/README.md`). MiKTeX is installed since Nov 21 (`%LOCALAPPDATA%ProgramsMiKTeXmiktexbind`); build with `latexmk -pdf main.tex` in `paper/` (needs MiKTeX's bin folder and Perl on PATH; MiKTeX stops with "cannot retrieve attributes" while PATH holds an entry that is a file, such as `...aude.exe`, so drop such entries from PATH for the build).
+- Paper: `paper/main.tex`; style files are fetched locally (`paper/README.md`). MiKTeX is installed since Nov 21 (`%LOCALAPPDATA%\Programs\MiKTeX\miktex\bin\x64`); build with `latexmk -pdf main.tex` in `paper/` (needs MiKTeX's bin folder and Perl on PATH; MiKTeX stops with "cannot retrieve attributes" while PATH holds an entry that is a file, such as `...aude.exe`, so drop such entries from PATH for the build).
 - Regenerate all figures and tables of the paper: `python experiments/analysis/make_figures.py` (`make figures` calls the same script; there is no `make` on this machine). One script each in `experiments/analysis/`, reading saved results only: `table_rules.py`, `table_belief.py`, `table_main.py`, `table_tuning.py`, `table_ablations.py`, `table_mistakes.py`, `fig_curves.py`; output in `paper/tables/` and `paper/figures/`. A cell shows `--` until its scores exist.
 - Gate G4 pipeline (written Nov 21, tested on stand-in data only): `score_final.py --allow-evaluation-pool` (**only on the owner's word**; scores every final run and tuned rule on the evaluation episodes, per-episode payoffs into the run folders and `results/final/rules/`, resumes if interrupted, `--procs 1` by default), then `apply_decision_rule.py` (one verdict per hypothesis, `results/final/verdicts.txt`), then `make_figures.py`. The decision rule is `hiring/decision.py`. The 18 points where the pre-registered wording was open are in `configs/decision_rule.yaml`, all decided by the owner on Nov 25 before any scoring (recorded in `PREREGISTRATION.md`, Deviations); `apply_decision_rule.py` refuses to run on final results while any is undecided, and while any registered run is unscored. Never change a `decided` value without the owner.
 - Pipeline test: the same three commands with `--stand-in` (tuning-seed models, development episodes, everything under `results/standin_not_results/`, git-ignored). Its numbers mean nothing and must never be quoted. Paper state and rules for placeholders are in the header of `paper/main.tex`
@@ -166,6 +166,8 @@ Out of scope unless the user says otherwise: adapted bandit baselines, DQN, atte
 | G3 | Dec 2 | Configurations frozen; pre-registration tagged; final seeds launched |
 | G4 | Dec 9 | Every run evaluated; every decision rule applied; figures regenerate with one command |
 | Submit | Dec 16 | Draft Dec 12, clean-clone reproduction Dec 14 (including `fetch_models.py`: every model downloaded from the Release and its checksum verified), PDF frozen Dec 15 |
+
+Clean-clone reproduction passed Dec 6 (ahead of Dec 14; independent agent as the grader, Windows 11, Python 3.13.17): every step passed and all compared values were identical. The grader's procedure is `README.md`, "Reproduce the results"; `paper/main.pdf` is committed since Dec 6 and is the submitted report.
 
 When asked what to do next, check which gate is current and what its pass test still needs. The current state, paused jobs and open decisions are in `README.md`, section "Where the project stands"; keep that section current.
 
