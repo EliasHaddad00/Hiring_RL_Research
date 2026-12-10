@@ -1,6 +1,6 @@
 # Review of the G4 verdicts (Dec 1, 2026)
 
-Written by the assistant for the owner. Nothing registered was changed: `decision_rule.yaml`,
+Nothing registered was changed: `decision_rule.yaml`,
 `hiring/decision.py`, `apply_decision_rule.py`, the scores and `PREREGISTRATION.md` are untouched.
 Proposed wording below is for the owner to approve; none of it is in `PREREGISTRATION.md` yet.
 
@@ -81,11 +81,11 @@ plateau test of the final runs. I suggest a new section after "Deviations", titl
 
 ## Other points
 
-- **CLAUDE.md is stale in one line**: "Tuned (40 configurations) it is the best rule at every
+- **The working-conventions file is stale in one line**: "Tuned (40 configurations) it is the best rule at every
   setting". The registered best rule at no pressure is the two-interview rule (chosen on the tuning
   episodes, 4.049); on the evaluation episodes the price-directed rule is highest at every setting.
   Suggested: "the best rule at every setting with pressure; at no pressure the registered best
-  rule is up to two interviews". Left for the owner's local commit, which already edits CLAUDE.md.
+  rule is up to two interviews". Left for the owner's local commit, which already edits that file.
 - **Ablation table**: mean and range of three seeds, no interval. I would not add one: three seeds
   cannot carry a seed-level interval, and three seeds is what was registered. The draft caption
   says "a range, not an interval", and the text says only the 0.99 discount is clear.

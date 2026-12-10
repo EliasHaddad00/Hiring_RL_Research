@@ -208,4 +208,3 @@ All linked in the related work and model sections, and each was opened for this 
 - [Tiered interviewing](https://mlanthology.org/neurips/2019/schumann2019neurips-making): abstract-level reading only
 - One possibly relevant paper could not be opened (rate limited) and still needs checking: [The Pandora's Box Problem with Sequential Inspections](https://arxiv.org/html/2507.07508)
 - Course handout and grading clarification, in the project files
-- Earlier shortlist: [New RL project topics: round 2](https://claude.ai/artifact/1J1XAKFNeQ1hBjRTxMFKZh)

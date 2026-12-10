@@ -8,7 +8,7 @@
      episodes (paired).
   3. The same rule through the full pool instead of 10 slots.
   4. The share of hires that reached the cap of 3 interviews per candidate, and the same rule
-     with a cap of 6 on the same episodes (CLAUDE.md: above 5%, rerun with 6 and tell the user).
+     with a cap of 6 on the same episodes (above 5%, rerun with 6 and tell the user).
 
 Writes results/g2/price_rule.{txt,json}.
 """

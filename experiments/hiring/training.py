@@ -1,6 +1,6 @@
 """One MaskablePPO training run on the hiring simulator.
 
-Fixed for every run (CLAUDE.md, "Implementation pitfalls"):
+Fixed for every run (implementation pitfalls of this project):
   - DummyVecEnv and one torch thread; runs are parallelised across processes, one per core.
   - Observations are scaled inside the environment. VecNormalize is never used.
   - The evaluation callback is maskable, plays fixed development episodes and takes the most

@@ -7,8 +7,8 @@ development episodes (not used for tuning):
   1. Bound minus every tuned rule at every setting, and minus every PPO run at h0 = 0.05.
      Pass: every difference positive. Differences under 2 standard errors are flagged.
   2. Slot view: each tuned rule through 10 slots, 20 slots and the full pool. Limit 0.02; above
-     it the convention must go back to the user (CLAUDE.md).
-  3. Share of hires at the 3-interview cap. Above 5% the user is told (CLAUDE.md).
+     it the convention must go back to the user.
+  3. Share of hires at the 3-interview cap. Above 5% the user is told.
   4. Shape facts: role term (bar lower with more open roles) and where the tuned linear bar would
      stand on the last day (it is not used there: the last-day bar is zero for every threshold rule).
   5. Calibrated scenario under its best rule: realised acceptance against 76 to 84%, share of
